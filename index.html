@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1510">
+  <meta name="description" content="Robux ve PUBG Mobile UC gönderim merkezi">
+  <title>NexaDrop | Bakiye Gönderim Merkezi</title>
+
+  <style>
+    :root {
+      --ink: #14201a;
+      --muted: #718078;
+      --line: #e4eae6;
+      --green: #19b86b;
+      --green-dark: #0c8f50;
+      --yellow: #f4c94f;
+      --danger: #dc4545;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(41, 206, 125, .13), transparent 28rem),
+        radial-gradient(circle at 90% 90%, rgba(244, 201, 79, .13), transparent 28rem),
+        #edf2ef;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(100%, 510px);
+      margin: 0 auto;
+      padding: 22px 14px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 3px 5px 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      color: white;
+      border-radius: 13px;
+      background: #101a14;
+      box-shadow: 0 8px 22px rgba(16, 26, 20, .15);
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 16px;
+      line-height: 1.1;
+      letter-spacing: -.3px;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.15px;
+    }
+
+    .secure-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      color: #367153;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .app {
+      padding: 12px;
+      background: rgba(255, 255, 255, .8);
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 30px;
+      box-shadow: 0 22px 65px rgba(29, 48, 38, .11);
+      backdrop-filter: blur(16px);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr;
+      gap: 6px;
+      padding: 5px;
+      margin-bottom: 12px;
+      background: #e9eeeb;
+      border-radius: 18px;
+    }
+
+    .tab {
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 9px;
+      color: #647169;
+      background: transparent;
+      border: 0;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .tab.active {
+      color: white;
+      background: #111a15;
+      box-shadow: 0 7px 18px rgba(17, 26, 21, .18);
+    }
+
+    .tab svg {
+      flex: 0 0 auto;
+    }
+
+    .pubg-tab-logo {
+      padding: 2px 4px;
+      color: currentColor;
+      border: 2px solid currentColor;
+      border-radius: 3px;
+      font-family: Arial Black, Arial, sans-serif;
+      font-size: 8px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .service-panel {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 16px 12px 12px;
+      border-radius: 24px;
+      animation: panelIn .3s ease;
+    }
+
+    .service-panel::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .robux-theme {
+      background:
+        radial-gradient(circle at 90% 5%, rgba(49, 224, 134, .24), transparent 14rem),
+        linear-gradient(145deg, #102b1d, #07150e 70%);
+    }
+
+    .robux-theme::before {
+      opacity: .75;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='125' height='125' viewBox='0 0 125 125'%3E%3Cg transform='rotate(18 62 62)' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='3'%3E%3Crect x='40' y='40' width='44' height='44' rx='5'/%3E%3Crect x='55' y='55' width='14' height='14' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .uc-theme {
+      background:
+        radial-gradient(circle at 90% 5%, rgba(244, 201, 79, .28), transparent 14rem),
+        linear-gradient(145deg, #302a16, #12130f 72%);
+    }
+
+    .uc-theme::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='125' viewBox='0 0 150 125'%3E%3Cg transform='rotate(-12 75 62)'%3E%3Crect x='35' y='44' width='80' height='35' rx='5' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='2'/%3E%3Ctext x='75' y='69' text-anchor='middle' font-family='Arial' font-size='23' font-weight='900' fill='%23ffffff' fill-opacity='.10'%3EPUBG%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .service-head {
+      padding: 4px 5px 17px;
+      color: white;
+    }
+
+    .head-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 17px;
+    }
+
+    .live,
+    .eta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 750;
+    }
+
+    .live {
+      color: #b9f7d5;
+    }
+
+    .uc-theme .live {
+      color: #ffe89c;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #36e88b;
+      box-shadow: 0 0 0 5px rgba(54, 232, 139, .11);
+    }
+
+    .uc-theme .live-dot {
+      background: var(--yellow);
+      box-shadow: 0 0 0 5px rgba(244, 201, 79, .12);
+    }
+
+    .eta {
+      color: rgba(255, 255, 255, .65);
+    }
+
+    .service-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .service-logo {
+      width: 51px;
+      height: 51px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      color: #0b2316;
+      background: #48df91;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .17);
+    }
+
+    .uc-theme .service-logo {
+      color: #28210c;
+      background: var(--yellow);
+    }
+
+    .uc-theme .service-logo .pubg-large {
+      padding: 4px 6px;
+      border: 3px solid currentColor;
+      border-radius: 4px;
+      font-family: Arial Black, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .service-heading h1 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.1;
+      letter-spacing: -.8px;
+    }
+
+    .service-heading p {
+      margin: 5px 0 0;
+      color: rgba(255, 255, 255, .59);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .65px;
+      text-transform: uppercase;
+    }
+
+    .form-card {
+      padding: 20px 17px 16px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .98);
+      border: 1px solid rgba(255, 255, 255, .7);
+      border-radius: 21px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, .12);
+    }
+
+    .form-title {
+      margin-bottom: 18px;
+    }
+
+    .form-title h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -.3px;
+    }
+
+    .form-title p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin: 0 0 7px 2px;
+      color: #48564e;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      display: grid;
+      place-items: center;
+      color: #8a958e;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .field input {
+      width: 100%;
+      height: 52px;
+      padding: 0 14px 0 45px;
+      color: #17241c;
+      caret-color: var(--green-dark);
+      background: #f5f7f6;
+      border: 1.5px solid #e5eae7;
+      border-radius: 14px;
+      outline: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+
+    .field input::placeholder {
+      color: #a0aaa4;
+      font-weight: 500;
+    }
+
+    .field input:focus {
+      background: white;
+      border-color: #38ba79;
+      box-shadow: 0 0 0 4px rgba(25, 184, 107, .1);
+    }
+
+    .uc-theme .field input:focus {
+      border-color: #d0a82f;
+      box-shadow: 0 0 0 4px rgba(244, 201, 79, .18);
+    }
+
+    .field.has-error input {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 69, 69, .08);
+    }
+
+    .error {
+      min-height: 15px;
+      display: block;
+      margin: 5px 0 -3px 3px;
+      color: var(--danger);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .submit {
+      width: 100%;
+      min-height: 53px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 5px;
+      color: white;
+      background: linear-gradient(135deg, #21c876, #109557);
+      border: 0;
+      border-radius: 15px;
+      box-shadow: 0 10px 22px rgba(20, 168, 96, .22);
+      font-size: 14px;
+      font-weight: 850;
+      transition: transform .16s, opacity .16s;
+    }
+
+    .uc-theme .submit {
+      color: #27220f;
+      background: linear-gradient(135deg, #ffda66, #eebc36);
+      box-shadow: 0 10px 22px rgba(194, 148, 30, .22);
+    }
+
+    .submit:active:not(:disabled) {
+      transform: scale(.985);
+    }
+
+    .submit:disabled {
+      cursor: wait;
+      opacity: .75;
+    }
+
+    .form-note {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 6px;
+      margin: 13px 2px 0;
+      color: #89938d;
+      font-size: 10px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .form-note svg {
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+
+    .sending-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 11px;
+      padding: 15px 16px;
+      color: #11653e;
+      background: #dcfce9;
+      border: 1px solid #a9edc7;
+      border-radius: 22px;
+      box-shadow: 0 9px 22px rgba(0, 0, 0, .08);
+    }
+
+    .spinner {
+      width: 27px;
+      height: 27px;
+      flex: 0 0 auto;
+      border: 3px solid rgba(17, 101, 62, .18);
+      border-top-color: #159c5b;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    .sending-status strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .sending-status span:last-child {
+      display: block;
+      margin-top: 3px;
+      color: #438267;
+      font-size: 11px;
+    }
+
+    .result-card {
+      margin-top: 11px;
+      padding: 18px;
+      color: var(--ink);
+      background: white;
+      border: 1px solid #dcebe2;
+      border-radius: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+      animation: resultIn .4s ease;
+    }
+
+    .result-hero {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 75px;
+      height: 75px;
+      flex: 0 0 auto;
+    }
+
+    .result-avatar {
+      width: 75px;
+      height: 75px;
+      display: block;
+      object-fit: cover;
+      background: #e3f6eb;
+      border: 3px solid white;
+      border-radius: 22px;
+      box-shadow: 0 0 0 1px #dfe8e2, 0 7px 18px rgba(20, 43, 30, .12);
+    }
+
+    .success-check {
+      position: absolute;
+      right: -5px;
+      bottom: -4px;
+      width: 27px;
+      height: 27px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: #19ad64;
+      border: 3px solid white;
+      border-radius: 50%;
+    }
+
+    .result-kicker {
+      color: #149358;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+    }
+
+    .result-hero h2 {
+      margin: 4px 0 3px;
+      font-size: 24px;
+      letter-spacing: -.7px;
+    }
+
+    .result-hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .receipt {
+      margin-top: 16px;
+      padding: 4px 13px;
+      background: #f5f8f6;
+      border: 1px solid #e8edea;
+      border-radius: 14px;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 11px;
+    }
+
+    .receipt-row + .receipt-row {
+      border-top: 1px solid #e4eae6;
+    }
+
+    .receipt-row span {
+      color: var(--muted);
+    }
+
+    .receipt-row strong {
+      max-width: 65%;
+      overflow: hidden;
+      font-size: 11px;
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .delivery-message {
+      margin: 13px 3px 0;
+      color: #56635b;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .delivery-message strong {
+      color: #12834e;
+    }
+
+    .reset-button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px;
+      color: #45534a;
+      background: white;
+      border: 1px solid #dfe6e1;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 18px 10px 0;
+      color: #849088;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes resultIn {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 370px) {
+      .page { padding-inline: 8px; }
+      .app { padding: 9px; }
+      .tab { font-size: 11px; gap: 6px; }
+      .secure-chip { font-size: 10px; padding-inline: 8px; }
+      .brand small { letter-spacing: .7px; }
+      .form-card { padding-inline: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+            <path d="M8 3h8l5 9-5 9H8l-5-9 5-9Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m9 13 2 2 4-6" stroke="#49df92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <strong>NexaDrop</strong>
+          <small>BAKİYE GÖNDERİM MERKEZİ</small>
+        </div>
+      </div>
+
+      <div class="secure-chip">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2"/>
+          <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Güvenli işlem
+      </div>
+    </header>
+
+    <div class="app">
+      <nav class="tabs" role="tablist" aria-label="Gönderim türü">
+        <button class="tab active" id="robuxTab" type="button" role="tab"
+                aria-selected="true" aria-controls="robuxPanel" data-tab="robux">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4.5" y="4.5" width="15" height="15" rx="2"
+                  transform="rotate(14 12 12)" stroke="currentColor" stroke-width="2"/>
+            <rect x="9.5" y="9.5" width="5" height="5"
+                  transform="rotate(14 12 12)" fill="currentColor"/>
+          </svg>
+          Robux Gönder
+        </button>
+
+        <button class="tab" id="ucTab" type="button" role="tab"
+                aria-selected="false" aria-controls="ucPanel" data-tab="uc" tabindex="-1">
+          <span class="pubg-tab-logo" aria-hidden="true">PUBG</span>
+          PUBG UC Gönder
+        </button>
+      </nav>
+
+      <!-- ROBUX -->
+      <section class="service-panel robux-theme" id="robuxPanel" role="tabpanel" aria-labelledby="robuxTab">
+        <header class="service-head">
+          <div class="head-topline">
+            <span class="live"><span class="live-dot"></span>Sistem aktif</span>
+            <span class="eta">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Teslimat: 1–10 dk
+            </span>
+          </div>
+
+          <div class="service-heading">
+            <div class="service-logo" aria-hidden="true">
+              <svg width="31" height="31" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="4" width="16" height="16" rx="2"
+                      transform="rotate(14 12 12)" fill="currentColor"/>
+                <rect x="9.3" y="9.3" width="5.4" height="5.4"
+                      transform="rotate(14 12 12)" fill="#48df91"/>
+              </svg>
+            </div>
+            <div>
+              <h1>Robux Gönder</h1>
+              <p>Roblox bakiye gönderimi</p>
+            </div>
+          </div>
+        </header>
+
+        <form class="form-card" id="robuxForm" data-type="robux" novalidate>
+          <div class="form-title">
+            <h2>Gönderim bilgileri</h2>
+            <p>Roblox kullanıcı adını ve telefon numaranı kontrol ederek gir.</p>
+          </div>
+
+          <div class="field">
+            <label for="robloxUsername">Roblox kullanıcı adı</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M4.5 20c.7-4 3.3-6 7.5-6s6.8 2 7.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input id="robloxUsername" data-primary type="text"
+                     placeholder="Kullanıcı adını yaz"
+                     autocomplete="off" autocapitalize="none"
+                     spellcheck="false" maxlength="20">
+            </div>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="robuxPhone">Telefon numarası</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M10 5h4M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input id="robuxPhone" class="phone-input" type="tel"
+                     placeholder="05xx xxx xx xx"
+                     inputmode="tel" autocomplete="tel" maxlength="17">
+            </div>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <button class="submit" type="submit">
+            <span class="button-text">Robux Gönder</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <p class="form-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            Bilgilerin yalnızca gönderim işlemi için kullanılır.
+          </p>
+        </form>
+
+        <div class="sending-status" id="robuxStatus" role="status" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <div>
+            <strong class="status-title">Gönderiliyor...</strong>
+            <span class="status-text">Güvenli bağlantı kuruluyor.</span>
+          </div>
+        </div>
+
+        <article class="result-card" id="robuxResult" aria-live="polite" hidden>
+          <div class="result-hero">
+            <div class="avatar-box">
+              <img class="result-avatar" id="robuxAvatar" alt="Roblox avatarı" width="75" height="75">
+              <span class="success-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <span class="result-kicker">İŞLEM TAMAMLANDI</span>
+              <h2>Gönderildi!</h2>
+              <p>Robux gönderimi başarıyla sıraya alındı.</p>
+            </div>
+          </div>
+
+          <div class="receipt">
+            <div class="receipt-row">
+              <span>Roblox hesabı</span>
+              <strong class="result-account"></strong>
+            </div>
+            <div class="receipt-row">
+              <span>İşlem numarası</span>
+              <strong class="reference"></strong>
+            </div>
+            <div class="receipt-row">
+              <span>Durum</span>
+              <strong style="color:#149358">Gönderildi</strong>
+            </div>
+          </div>
+
+          <p class="delivery-message">
+            Robux bakiyen <strong>en fazla 10 dakika içinde</strong> hesabına yansıyacaktır.
+          </p>
+
+          <button class="reset-button" type="button">Yeni gönderim oluştur</button>
+        </article>
+      </section>
+
+      <!-- PUBG UC -->
+      <section class="service-panel uc-theme" id="ucPanel" role="tabpanel" aria-labelledby="ucTab" hidden>
+        <header class="service-head">
+          <div class="head-topline">
+            <span class="live"><span class="live-dot"></span>Sistem aktif</span>
+            <span class="eta">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              Teslimat: 1–10 dk
+            </span>
+          </div>
+
+          <div class="service-heading">
+            <div class="service-logo" aria-hidden="true">
+              <span class="pubg-large">PUBG</span>
+            </div>
+            <div>
+              <h1>PUBG UC Gönder</h1>
+              <p>PUBG Mobile bakiye gönderimi</p>
+            </div>
+          </div>
+        </header>
+
+        <form class="form-card" id="ucForm" data-type="uc" novalidate>
+          <div class="form-title">
+            <h2>Gönderim bilgileri</h2>
+            <p>PUBG Mobile oyuncu ID’ni ve telefon numaranı kontrol ederek gir.</p>
+          </div>
+
+          <div class="field">
+            <label for="pubgId">PUBG Mobile oyuncu ID</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 4h12v16H6z" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input id="pubgId" data-primary type="text"
+                     placeholder="Örn. 5123456789"
+                     inputmode="numeric" autocomplete="off" maxlength="15">
+            </div>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="ucPhone">Telefon numarası</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M10 5h4M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input id="ucPhone" class="phone-input" type="tel"
+                     placeholder="05xx xxx xx xx"
+                     inputmode="tel" autocomplete="tel" maxlength="17">
+            </div>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <button class="submit" type="submit">
+            <span class="button-text">UC Gönder</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <p class="form-note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            Bilgilerin yalnızca gönderim işlemi için kullanılır.
+          </p>
+        </form>
+
+        <div class="sending-status" id="ucStatus" role="status" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <div>
+            <strong class="status-title">Gönderiliyor...</strong>
+            <span class="status-text">Güvenli bağlantı kuruluyor.</span>
+          </div>
+        </div>
+
+        <article class="result-card" id="ucResult" aria-live="polite" hidden>
+          <div class="result-hero">
+            <div class="avatar-box">
+              <img class="result-avatar" id="ucAvatar" alt="PUBG Mobile oyuncu avatarı" width="75" height="75">
+              <span class="success-check" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div>
+              <span class="result-kicker">İŞLEM TAMAMLANDI</span>
+              <h2>Gönderildi!</h2>
+              <p>UC gönderimi başarıyla sıraya alındı.</p>
+            </div>
+          </div>
+
+          <div class="receipt">
+            <div class="receipt-row">
+              <span>Oyuncu ID</span>
+              <strong class="result-account"></strong>
+            </div>
+            <div class="receipt-row">
+              <span>İşlem numarası</span>
+              <strong class="reference"></strong>
+            </div>
+            <div class="receipt-row">
+              <span>Durum</span>
+              <strong style="color:#149358">Gönderildi</strong>
+            </div>
+          </div>
+
+          <p class="delivery-message">
+            UC bakiyen <strong>en fazla 10 dakika içinde</strong> hesabına yansıyacaktır.
+          </p>
+
+          <button class="reset-button" type="button">Yeni gönderim oluştur</button>
+        </article>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6l-7-3Z"
+              stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+      NexaDrop bağımsız bir bakiye gönderim arayüzüdür.
+    </footer>
+  </main>
+
+  <script>
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+    const tabs = [...document.querySelectorAll(".tab")];
+    const panels = [...document.querySelectorAll(".service-panel")];
+
+    function activateTab(tab) {
+      tabs.forEach(item => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+
+      panels.forEach(panel => {
+        const active = panel.id === tab.dataset.tab + "Panel";
+        panel.hidden = !active;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab));
+
+      tab.addEventListener("keydown", event => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+        activateTab(nextTab);
+        nextTab.focus();
+      });
+    });
+
+    function phoneDigits(value) {
+      let digits = value.replace(/\D/g, "");
+
+      if (digits.startsWith("90") && digits.length > 10) {
+        digits = digits.slice(2);
+      }
+
+      if (digits.startsWith("0")) {
+        digits = digits.slice(1);
+      }
+
+      return digits.slice(0, 10);
+    }
+
+    function formatPhone(value) {
+      const digits = phoneDigits(value);
+      if (!digits) return "";
+
+      let formatted = digits;
+
+      if (digits.length > 3) {
+        formatted = digits.slice(0, 3) + " " + digits.slice(3);
+      }
+      if (digits.length > 6) {
+        formatted = digits.slice(0, 3) + " " +
+                    digits.slice(3, 6) + " " + digits.slice(6);
+      }
+      if (digits.length > 8) {
+        formatted = digits.slice(0, 3) + " " +
+                    digits.slice(3, 6) + " " +
+                    digits.slice(6, 8) + " " + digits.slice(8);
+      }
+
+      return "0" + formatted;
+    }
+
+    document.querySelectorAll(".phone-input").forEach(input => {
+      input.addEventListener("input", () => {
+        input.value = formatPhone(input.value);
+      });
+    });
+
+    document.getElementById("pubgId").addEventListener("input", event => {
+      event.target.value = event.target.value.replace(/\D/g, "").slice(0, 15);
+    });
+
+    function setError(input, message = "") {
+      const field = input.closest(".field");
+      field.classList.toggle("has-error", Boolean(message));
+      field.querySelector(".error").textContent = message;
+      input.setAttribute("aria-invalid", String(Boolean(message)));
+    }
+
+    document.querySelectorAll(".field input").forEach(input => {
+      input.addEventListener("input", () => setError(input));
+    });
+
+    function createFallbackAvatar(type) {
+      const robloxAvatar = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="bg" x2="1" y2="1">
+              <stop stop-color="#d8f9e7"/>
+              <stop offset="1" stop-color="#9de8bf"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#bg)"/>
+          <circle cx="174" cy="28" r="34" fill="#fff" opacity=".24"/>
+          <rect x="34" y="132" width="31" height="60" rx="8" fill="#18251e"/>
+          <rect x="135" y="132" width="31" height="60" rx="8" fill="#18251e"/>
+          <rect x="55" y="125" width="90" height="70" rx="10" fill="#20b96c"/>
+          <rect x="52" y="32" width="96" height="96" rx="20" fill="#f7faf8" stroke="#bdd5c6" stroke-width="3"/>
+          <rect x="74" y="65" width="10" height="14" rx="4" fill="#203027"/>
+          <rect x="116" y="65" width="10" height="14" rx="4" fill="#203027"/>
+          <path d="M78 96c14 12 30 12 44 0" fill="none" stroke="#203027" stroke-width="5" stroke-linecap="round"/>
+          <rect x="88" y="145" width="24" height="24" rx="3" transform="rotate(14 100 157)" fill="#fff"/>
+          <rect x="96" y="153" width="8" height="8" transform="rotate(14 100 157)" fill="#20b96c"/>
+        </svg>`;
+
+      const pubgAvatar = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="bg" x2="1" y2="1">
+              <stop stop-color="#fff2b8"/>
+              <stop offset="1" stop-color="#e9be43"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#bg)"/>
+          <circle cx="30" cy="28" r="38" fill="#fff" opacity=".22"/>
+          <path d="M35 200c3-48 25-69 65-69s62 21 65 69" fill="#263127"/>
+          <path d="m76 137 24 29 24-29" fill="#f2c84c"/>
+          <path d="M49 85c0-45 20-65 51-65s51 20 51 65v30H49V85Z" fill="#48534a"/>
+          <path d="M57 80c0-35 16-51 43-51s43 16 43 51" fill="#69736a"/>
+          <path d="M60 76h80v32c-10 22-24 30-40 30s-30-8-40-30V76Z" fill="#e0b184"/>
+          <path d="M56 69h88v27H56z" fill="#202923"/>
+          <path d="M61 74h78v12H61z" fill="#f0c548"/>
+          <path d="M75 82h50" stroke="#fff4ba" stroke-width="4" opacity=".7"/>
+          <path d="M48 91h15v29H50c-7 0-11-5-11-12V98c0-4 4-7 9-7ZM152 91h-15v29h13c7 0 11-5 11-12V98c0-4-4-7-9-7Z" fill="#313b33"/>
+          <rect x="77" y="171" width="46" height="7" rx="3" fill="#f2c84c"/>
+        </svg>`;
+
+      return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(type === "robux" ? robloxAvatar : pubgAvatar);
+    }
+
+    async function getRobloxAvatar(username) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4500);
+
+      try {
+        const response = await fetch("https://users.roproxy.com/v1/usernames/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            usernames: [username],
+            excludeBannedUsers: false
+          }),
+          signal: controller.signal
+        });
+
+        if (!response.ok) return null;
+
+        const data = await response.json();
+        const user = data && data.data && data.data[0];
+
+        if (!user || !user.id) return null;
+
+        return "https://thumbnails.roproxy.com/v1/users/avatar-headshot" +
+          "?userIds=" + encodeURIComponent(user.id) +
+          "&size=150x150&format=Png&isCircular=false";
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function applyAvatar(image, remoteUrl, fallbackUrl) {
+      image.src = fallbackUrl;
+
+      if (!remoteUrl) return;
+
+      const loader = new Image();
+      loader.onload = () => {
+        image.src = remoteUrl;
+      };
+      loader.src = remoteUrl;
+    }
+
+    document.querySelectorAll(".form-card").forEach(form => {
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const type = form.dataset.type;
+        const primaryInput = form.querySelector("[data-primary]");
+        const phoneInput = form.querySelector(".phone-input");
+        const primaryValue = primaryInput.value.trim();
+        let valid = true;
+
+        if (type === "robux") {
+          if (!/^[A-Za-z0-9_]{3,20}$/.test(primaryValue)) {
+            setError(primaryInput, "Geçerli bir Roblox kullanıcı adı gir.");
+            valid = false;
+          }
+        } else {
+          if (!/^\d{5,15}$/.test(primaryValue)) {
+            setError(primaryInput, "Oyuncu ID 5–15 rakamdan oluşmalıdır.");
+            valid = false;
+          }
+        }
+
+        const digits = phoneDigits(phoneInput.value);
+        if (digits.length !== 10 || !digits.startsWith("5")) {
+          setError(phoneInput, "Geçerli bir telefon numarası gir.");
+          valid = false;
+        }
+
+        if (!valid) {
+          form.querySelector(".has-error input")?.focus();
+          return;
+        }
+
+        const submitButton = form.querySelector(".submit");
+        const buttonText = submitButton.querySelector(".button-text");
+        const status = document.getElementById(type + "Status");
+        const statusTitle = status.querySelector(".status-title");
+        const statusText = status.querySelector(".status-text");
+        const result = document.getElementById(type + "Result");
+        const avatarImage = document.getElementById(type + "Avatar");
+
+        result.hidden = true;
+        status.hidden = false;
+        submitButton.disabled = true;
+        buttonText.textContent = "İşleniyor...";
+
+        statusTitle.textContent = "Gönderiliyor...";
+        statusText.textContent = "Güvenli bağlantı kuruluyor.";
+
+        const avatarPromise = type === "robux"
+          ? getRobloxAvatar(primaryValue).catch(() => null)
+          : Promise.resolve(null);
+
+        await wait(850);
+        statusText.textContent = "Hesap bilgileri doğrulanıyor.";
+
+        await wait(900);
+        statusText.textContent = "Gönderim işlemi tamamlanıyor.";
+
+        const [remoteAvatar] = await Promise.all([
+          avatarPromise,
+          wait(1000)
+        ]);
+
+        const fallback = createFallbackAvatar(type);
+        applyAvatar(avatarImage, remoteAvatar, fallback);
+
+        result.querySelector(".result-account").textContent =
+          type === "robux" ? "@" + primaryValue : primaryValue;
+
+        result.querySelector(".reference").textContent =
+          "NX-" + Date.now().toString().slice(-8);
+
+        status.hidden = true;
+        result.hidden = false;
+        submitButton.disabled = false;
+        buttonText.textContent = type === "robux" ? "Tekrar Robux Gönder" : "Tekrar UC Gönder";
+
+        setTimeout(() => {
+          result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 100);
+      });
+    });
+
+    document.querySelectorAll(".reset-button").forEach(button => {
+      button.addEventListener("click", () => {
+        const panel = button.closest(".service-panel");
+        const form = panel.querySelector("form");
+        const result = panel.querySelector(".result-card");
+
+        form.reset();
+        form.querySelectorAll(".field input").forEach(input => setError(input));
+        form.querySelector(".button-text").textContent =
+          form.dataset.type === "robux" ? "Robux Gönder" : "UC Gönder";
+
+        result.hidden = true;
+        form.querySelector("[data-primary]").focus();
+        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  </script>
+</body>
+</html>
