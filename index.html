@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070c09">
-  <meta name="description" content="Robux ve PUBG Mobile UC dijital bakiye gönderim merkezi">
+  <meta name="description" content="NexaDrop Robux ve PUBG Mobile UC dijital bakiye merkezi">
   <title>NexaDrop | Dijital Bakiye Merkezi</title>
 
   <style>
@@ -16,24 +16,24 @@
       --input: #0a110d;
       --text: #f2f8f4;
       --muted: #84948a;
-      --line: rgba(255, 255, 255, .085);
+      --line: rgba(255,255,255,.085);
       --green: #3bdd8b;
-      --green-rgb: 59, 221, 139;
+      --green-rgb: 59,221,139;
       --danger: #ff7777;
       --warning: #f2c75c;
-      --shadow: 0 25px 75px rgba(0, 0, 0, .35);
+      --shadow: 0 25px 75px rgba(0,0,0,.35);
     }
 
     html[data-theme="light"] {
       color-scheme: light;
       --bg: #edf3ef;
-      --surface: #ffffff;
+      --surface: #fff;
       --surface-2: #f5f8f6;
       --input: #f3f7f4;
       --text: #142219;
       --muted: #6e8074;
-      --line: rgba(20, 45, 29, .10);
-      --shadow: 0 25px 75px rgba(27, 59, 38, .12);
+      --line: rgba(20,45,29,.1);
+      --shadow: 0 25px 75px rgba(27,59,38,.12);
     }
 
     * {
@@ -45,22 +45,15 @@
       display: none !important;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
       color: var(--text);
       background:
-        radial-gradient(circle at 10% 0%, rgba(var(--green-rgb), .12), transparent 28rem),
-        radial-gradient(circle at 95% 75%, rgba(242, 199, 92, .065), transparent 25rem),
+        radial-gradient(circle at 10% 0%,rgba(var(--green-rgb),.12),transparent 28rem),
         var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      transition: background .25s, color .25s;
+      font-family: Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
     }
 
     body::before {
@@ -69,31 +62,14 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      opacity: .35;
       background-image:
-        linear-gradient(rgba(128, 160, 139, .045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(128, 160, 139, .045) 1px, transparent 1px);
+        linear-gradient(rgba(128,160,139,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(128,160,139,.04) 1px,transparent 1px);
       background-size: 36px 36px;
-      mask-image: linear-gradient(to bottom, black, transparent 90%);
     }
 
-    body.reduce-motion *,
-    body.reduce-motion *::before,
-    body.reduce-motion *::after {
-      scroll-behavior: auto !important;
-      animation-duration: .01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
-    }
-
-    button,
-    input {
+    button,input,textarea {
       font: inherit;
-    }
-
-    button,
-    a {
-      -webkit-touch-callout: none;
     }
 
     button {
@@ -101,21 +77,16 @@
       cursor: pointer;
     }
 
-    a {
-      color: inherit;
-    }
-
     button:focus-visible,
     input:focus-visible,
-    summary:focus-visible,
-    a:focus-visible {
-      outline: 3px solid rgba(var(--green-rgb), .3);
+    textarea:focus-visible {
+      outline: 3px solid rgba(var(--green-rgb),.25);
       outline-offset: 2px;
     }
 
     .page {
-      width: min(100%, 540px);
-      margin: 0 auto;
+      width: min(100%,540px);
+      margin: auto;
       padding: 18px 13px 35px;
     }
 
@@ -128,41 +99,30 @@
     }
 
     .brand {
-      min-width: 0;
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-logo {
-      position: relative;
       width: 43px;
       height: 43px;
       flex: 0 0 auto;
       display: grid;
       place-items: center;
-      overflow: hidden;
       color: #07170d;
-      background: linear-gradient(145deg, #71f3ae, #24bc6e);
-      border: 1px solid rgba(255, 255, 255, .28);
+      background: linear-gradient(145deg,#71f3ae,#24bc6e);
       border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(40, 211, 124, .16);
-    }
-
-    .brand-logo::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent, rgba(255,255,255,.4), transparent);
-      transform: translateX(-120%);
-      animation: brandShine 4.5s infinite;
+      box-shadow: 0 10px 30px rgba(40,211,124,.16);
+      font-size: 21px;
+      font-weight: 950;
     }
 
     .brand-name {
       display: block;
       font-size: 17px;
       font-weight: 950;
-      line-height: 1;
       letter-spacing: -.65px;
     }
 
@@ -173,12 +133,10 @@
     .brand-subtitle {
       display: block;
       margin-top: 5px;
-      overflow: hidden;
       color: var(--muted);
       font-size: 8px;
       font-weight: 800;
       letter-spacing: 1px;
-      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
@@ -188,30 +146,45 @@
       gap: 5px;
     }
 
-    .icon-button,
-    .language-button {
+    .icon-button {
+      position: relative;
       width: 36px;
       height: 36px;
-      flex: 0 0 auto;
       display: grid;
       place-items: center;
+      flex: 0 0 auto;
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 11px;
-      transition: .18s ease;
     }
 
-    .language-button {
-      font-size: 9px;
-      font-weight: 900;
-    }
-
-    .icon-button:hover,
-    .language-button:hover {
+    .icon-button:hover {
       color: var(--green);
-      border-color: rgba(var(--green-rgb), .25);
-      transform: translateY(-1px);
+      border-color: rgba(var(--green-rgb),.3);
+    }
+
+    .session-avatar {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .request-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+      color: #fff;
+      background: #ef6262;
+      border: 2px solid var(--bg);
+      border-radius: 99px;
+      font-size: 7px;
+      font-weight: 900;
     }
 
     .network-bar {
@@ -222,60 +195,40 @@
       margin-bottom: 10px;
       padding: 11px 13px;
       color: var(--muted);
-      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      backdrop-filter: blur(14px);
+      font-size: 9px;
     }
 
-    .network-left,
-    .network-right {
+    .network-left {
       display: flex;
       align-items: center;
       gap: 7px;
-      font-size: 9px;
-      font-weight: 700;
     }
 
     .network-left strong {
       color: var(--text);
     }
 
-    .network-right {
-      white-space: nowrap;
-    }
-
-    .network-bar.offline .pulse-dot {
-      background: var(--warning);
-      box-shadow: 0 0 10px rgba(242, 199, 92, .4);
-    }
-
     .pulse-dot {
-      position: relative;
       width: 7px;
       height: 7px;
-      flex: 0 0 auto;
       background: var(--green);
       border-radius: 50%;
-      box-shadow: 0 0 12px rgba(var(--green-rgb), .6);
+      box-shadow: 0 0 12px rgba(var(--green-rgb),.6);
     }
 
-    .pulse-dot::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border: 1px solid rgba(var(--green-rgb), .4);
-      border-radius: 50%;
-      animation: pulse 2s infinite;
+    .offline .pulse-dot {
+      background: var(--warning);
     }
 
     .app {
       padding: 10px;
-      background: color-mix(in srgb, var(--surface) 93%, transparent);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 28px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(20px);
     }
 
     .tabs {
@@ -289,118 +242,67 @@
     }
 
     .tab {
-      min-width: 0;
       min-height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px;
       color: var(--muted);
       background: transparent;
       border: 1px solid transparent;
       border-radius: 13px;
       font-size: 11px;
       font-weight: 850;
-      transition: .2s;
     }
 
     .tab.active {
       color: var(--text);
       background: var(--surface-2);
       border-color: var(--line);
-      box-shadow: 0 8px 20px rgba(0,0,0,.15), inset 0 -2px 0 var(--green);
+      box-shadow: inset 0 -2px 0 var(--green);
     }
 
     #ucTab.active {
-      box-shadow: 0 8px 20px rgba(0,0,0,.15), inset 0 -2px 0 var(--warning);
-    }
-
-    .pubg-mini {
-      padding: 3px 4px;
-      border: 2px solid currentColor;
-      border-radius: 3px;
-      font-family: Arial Black, Arial, sans-serif;
-      font-size: 7px;
-      line-height: 1;
+      box-shadow: inset 0 -2px 0 var(--warning);
     }
 
     .service-panel {
       --accent: #3bdd8b;
-      --accent-rgb: 59, 221, 139;
+      --accent-rgb: 59,221,139;
       --accent-dark: #179c57;
       --accent-text: #062412;
       margin-top: 10px;
-      animation: panelIn .3s ease;
     }
 
     .service-panel.uc-theme {
       --accent: #f2c75c;
-      --accent-rgb: 242, 199, 92;
+      --accent-rgb: 242,199,92;
       --accent-dark: #be9024;
       --accent-text: #241b04;
     }
 
     .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
       padding: 19px 17px 17px;
       color: #f5faf6;
       background:
-        radial-gradient(circle at 95% 0%, rgba(var(--accent-rgb), .23), transparent 15rem),
-        linear-gradient(145deg, #17271c, #0d1610);
-      border: 1px solid rgba(var(--accent-rgb), .15);
+        radial-gradient(circle at 95% 0%,rgba(var(--accent-rgb),.23),transparent 15rem),
+        linear-gradient(145deg,#17271c,#0d1610);
+      border: 1px solid rgba(var(--accent-rgb),.15);
       border-radius: 22px;
     }
 
     .uc-theme .hero {
       background:
-        radial-gradient(circle at 95% 0%, rgba(var(--accent-rgb), .2), transparent 15rem),
-        linear-gradient(145deg, #2a2515, #14160f);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' viewBox='0 0 130 130'%3E%3Cg transform='rotate(18 65 65)' fill='none' stroke='%23ffffff' stroke-opacity='.065' stroke-width='3'%3E%3Crect x='42' y='42' width='44' height='44' rx='5'/%3E%3Crect x='57' y='57' width='14' height='14'/%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    .uc-theme .hero::before {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='125' viewBox='0 0 155 125'%3E%3Cg transform='rotate(-12 77 62)'%3E%3Crect x='35' y='44' width='84' height='37' rx='5' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'/%3E%3Ctext x='77' y='70' text-anchor='middle' font-family='Arial' font-size='24' font-weight='900' fill='%23ffffff' fill-opacity='.07'%3EPUBG%3C/text%3E%3C/g%3E%3C/svg%3E");
-    }
-
-    .hero-labels {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .verified-label,
-    .speed-label {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 8px;
-      font-weight: 850;
-      letter-spacing: .4px;
+        radial-gradient(circle at 95% 0%,rgba(var(--accent-rgb),.2),transparent 15rem),
+        linear-gradient(145deg,#2a2515,#14160f);
     }
 
     .verified-label {
+      display: inline-block;
+      margin-bottom: 18px;
       padding: 6px 8px;
       color: var(--accent);
-      background: rgba(var(--accent-rgb), .09);
-      border: 1px solid rgba(var(--accent-rgb), .14);
+      background: rgba(var(--accent-rgb),.09);
+      border: 1px solid rgba(var(--accent-rgb),.14);
       border-radius: 8px;
-    }
-
-    .speed-label {
-      color: #91a096;
+      font-size: 8px;
+      font-weight: 850;
     }
 
     .hero-main {
@@ -416,29 +318,27 @@
       display: grid;
       place-items: center;
       color: var(--accent-text);
-      background: linear-gradient(145deg, var(--accent), var(--accent-dark));
-      border: 1px solid rgba(255,255,255,.25);
+      background: linear-gradient(145deg,var(--accent),var(--accent-dark));
       border-radius: 17px;
-      box-shadow: 0 12px 28px rgba(0,0,0,.15);
+      font-size: 25px;
+      font-weight: 950;
     }
 
-    .pubg-large {
-      padding: 4px 5px;
+    .pubg-logo {
+      padding: 4px;
       border: 3px solid currentColor;
       border-radius: 4px;
-      font-family: Arial Black, Arial, sans-serif;
-      font-size: 11px;
-      line-height: 1;
+      font-family: Arial Black,Arial,sans-serif;
+      font-size: 10px;
     }
 
     .hero h1 {
       margin: 0;
       font-size: 25px;
-      line-height: 1.1;
       letter-spacing: -.85px;
     }
 
-    .hero-description {
+    .hero p {
       margin: 6px 0 0;
       color: #91a298;
       font-size: 10px;
@@ -446,31 +346,23 @@
 
     .hero-metrics {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       gap: 6px;
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid rgba(255,255,255,.065);
     }
 
-    .metric + .metric {
-      padding-left: 9px;
-      border-left: 1px solid rgba(255,255,255,.065);
-    }
-
     .metric strong {
       display: block;
-      color: #e9f2ec;
       font-size: 11px;
     }
 
     .metric span {
       display: block;
       margin-top: 4px;
-      color: #75877b;
+      color: #84978a;
       font-size: 7px;
-      font-weight: 750;
-      letter-spacing: .35px;
       text-transform: uppercase;
     }
 
@@ -483,17 +375,12 @@
     }
 
     .form-heading {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
       margin-bottom: 18px;
     }
 
     .form-heading h2 {
       margin: 0;
       font-size: 15px;
-      letter-spacing: -.25px;
     }
 
     .form-heading p {
@@ -501,16 +388,6 @@
       color: var(--muted);
       font-size: 9px;
       line-height: 1.5;
-    }
-
-    .step-badge {
-      flex: 0 0 auto;
-      padding: 6px 8px;
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), .08);
-      border-radius: 8px;
-      font-size: 8px;
-      font-weight: 900;
     }
 
     .field {
@@ -526,7 +403,6 @@
     }
 
     .field label {
-      color: var(--text);
       font-size: 10px;
       font-weight: 750;
     }
@@ -537,83 +413,33 @@
       text-align: right;
     }
 
-    .input-wrap {
-      position: relative;
-    }
-
-    .input-icon {
-      position: absolute;
-      top: 50%;
-      left: 14px;
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-
     .field input,
     .note-input {
       width: 100%;
-      height: 53px;
-      padding: 0 14px 0 44px;
+      height: 51px;
+      padding: 0 13px;
       color: var(--text);
-      caret-color: var(--accent);
       background: var(--input);
       border: 1px solid var(--line);
       border-radius: 13px;
       outline: none;
-      font-size: 16px;
-      font-weight: 650;
-      transition: .2s;
-    }
-
-    .field input::placeholder,
-    .note-input::placeholder {
-      color: color-mix(in srgb, var(--muted) 70%, transparent);
-      font-weight: 500;
+      font-size: 15px;
     }
 
     .field input:focus,
     .note-input:focus {
-      border-color: rgba(var(--accent-rgb), .6);
-      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .07);
-    }
-
-    .input-wrap:focus-within .input-icon {
-      color: var(--accent);
-    }
-
-    .field input.amount-input {
-      padding-right: 77px;
-      font-size: 20px;
-      font-weight: 900;
-    }
-
-    .amount-unit {
-      position: absolute;
-      top: 50%;
-      right: 12px;
-      padding: 5px 7px;
-      color: var(--accent);
-      background: rgba(var(--accent-rgb), .08);
-      border: 1px solid rgba(var(--accent-rgb), .1);
-      border-radius: 7px;
-      font-size: 8px;
-      font-weight: 900;
-      transform: translateY(-50%);
-      pointer-events: none;
+      border-color: rgba(var(--accent-rgb),.6);
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.07);
     }
 
     .quick-amounts {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4,1fr);
       gap: 5px;
       margin-top: 7px;
     }
 
     .quick-amount {
-      min-width: 0;
       min-height: 34px;
       padding: 4px 2px;
       color: var(--muted);
@@ -622,14 +448,12 @@
       border-radius: 9px;
       font-size: 9px;
       font-weight: 850;
-      transition: .18s;
     }
 
-    .quick-amount.selected,
-    .quick-amount:hover {
+    .quick-amount.selected {
       color: var(--accent);
-      background: rgba(var(--accent-rgb), .08);
-      border-color: rgba(var(--accent-rgb), .35);
+      border-color: rgba(var(--accent-rgb),.4);
+      background: rgba(var(--accent-rgb),.08);
     }
 
     .error {
@@ -638,182 +462,55 @@
       margin: 5px 0 -3px 3px;
       color: var(--danger);
       font-size: 9px;
-      font-weight: 650;
     }
 
-    .field.has-error input {
+    .has-error input {
       border-color: var(--danger);
-      animation: shake .25s;
     }
 
-    /* Canlı profil kartı */
     .account-preview {
-      position: relative;
-      display: grid;
-      grid-template-columns: 51px minmax(0, 1fr) auto;
+      display: flex;
       align-items: center;
       gap: 10px;
-      overflow: hidden;
       margin: -3px 0 15px;
       padding: 10px;
-      background: rgba(var(--accent-rgb), .045);
-      border: 1px solid rgba(var(--accent-rgb), .15);
-      border-radius: 15px;
-      animation: resultIn .25s ease;
-    }
-
-    .account-preview.not-found,
-    .account-preview.offline {
-      background: rgba(242, 199, 92, .045);
-      border-color: rgba(242, 199, 92, .18);
-    }
-
-    .account-preview.loading::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        105deg,
-        transparent 25%,
-        rgba(255,255,255,.07) 45%,
-        transparent 65%
-      );
-      transform: translateX(-100%);
-      animation: skeleton 1.25s infinite;
-    }
-
-    .preview-avatar-button {
-      position: relative;
-      width: 51px;
-      height: 51px;
-      padding: 0;
-      overflow: hidden;
-      background: var(--input);
-      border: 1px solid var(--line);
+      background: rgba(var(--accent-rgb),.045);
+      border: 1px solid rgba(var(--accent-rgb),.15);
       border-radius: 14px;
     }
 
-    .preview-avatar {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .account-preview img {
+      width: 47px;
+      height: 47px;
       object-fit: cover;
+      background: var(--input);
+      border-radius: 13px;
     }
 
-    .available-dot {
-      position: absolute;
-      right: 2px;
-      bottom: 2px;
-      width: 11px;
-      height: 11px;
-      background: var(--green);
-      border: 3px solid var(--surface-2);
-      border-radius: 50%;
-    }
-
-    .preview-copy {
-      min-width: 0;
-    }
-
-    .preview-name {
+    .account-preview strong {
       display: block;
-      overflow: hidden;
-      color: var(--text);
-      font-size: 11px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 10px;
     }
 
-    .preview-meta {
+    .account-preview span {
       display: block;
       margin-top: 4px;
-      overflow: hidden;
       color: var(--muted);
       font-size: 8px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .preview-state {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 5px;
-      color: var(--green);
-      font-size: 8px;
-      font-weight: 800;
-    }
-
-    .not-found .preview-state,
-    .offline .preview-state {
-      color: var(--warning);
-    }
-
-    .preview-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .preview-action {
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      text-decoration: none;
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-    }
-
-    /* Gelişmiş seçenekler */
-    .advanced-options {
-      margin: 0 0 14px;
-      padding: 0 11px;
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .advanced-options summary {
-      padding: 11px 0;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 9px;
-      font-weight: 750;
-      list-style: none;
-    }
-
-    .advanced-options summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .advanced-options summary::after {
-      content: "+";
-      float: right;
-      color: var(--accent);
-      font-size: 14px;
-      line-height: 1;
-    }
-
-    .advanced-options[open] summary::after {
-      content: "−";
+      overflow-wrap: anywhere;
     }
 
     .note-input {
       height: 45px;
-      margin-bottom: 11px;
-      padding-left: 12px;
-      font-size: 12px;
+      margin-bottom: 13px;
+      font-size: 11px;
     }
 
     .consent {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      margin: 0 2px 13px;
+      margin: 0 2px 12px;
       color: var(--muted);
       font-size: 9px;
       line-height: 1.5;
@@ -823,28 +520,21 @@
     .consent input {
       width: 17px;
       height: 17px;
-      flex: 0 0 auto;
       margin: 0;
       accent-color: var(--accent);
-    }
-
-    .consent.has-error {
-      color: var(--danger);
     }
 
     .order-summary {
       margin-bottom: 14px;
       padding: 10px 12px;
-      background: rgba(127, 150, 135, .035);
       border: 1px solid var(--line);
       border-radius: 12px;
     }
 
     .summary-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       color: var(--muted);
       font-size: 9px;
     }
@@ -857,64 +547,29 @@
 
     .summary-row strong {
       color: var(--text);
-      font-size: 9px;
-      text-align: right;
     }
 
-    .summary-row .summary-amount {
-      color: var(--accent);
-    }
-
-    .free-label {
-      color: var(--green) !important;
+    .summary-amount {
+      color: var(--accent) !important;
     }
 
     .submit {
-      position: relative;
       width: 100%;
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      overflow: hidden;
+      min-height: 52px;
       color: var(--accent-text);
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      background: linear-gradient(135deg,var(--accent),var(--accent-dark));
       border: 0;
       border-radius: 14px;
-      box-shadow: 0 12px 27px rgba(var(--accent-rgb), .14);
       font-size: 12px;
       font-weight: 900;
-      transition: .18s;
-    }
-
-    .submit::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.25), transparent 70%);
-      transform: translateX(-110%);
-      transition: transform .65s;
-    }
-
-    .submit:hover::before {
-      transform: translateX(110%);
-    }
-
-    .submit:active:not(:disabled) {
-      transform: scale(.98);
     }
 
     .submit:disabled {
-      cursor: wait;
       opacity: .65;
+      cursor: wait;
     }
 
     .security-note {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 6px;
       margin: 12px 4px 0;
       color: var(--muted);
       font-size: 8px;
@@ -922,74 +577,23 @@
       text-align: center;
     }
 
-    .security-note svg {
-      flex: 0 0 auto;
-      margin-top: 1px;
-    }
-
-    /* Gönderim ekranı */
     .sending-card {
       margin-top: 10px;
-      padding: 21px 16px 16px;
+      padding: 22px 16px;
       color: #083a20;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(255,255,255,.7), transparent 13rem),
-        linear-gradient(145deg, #dcffea, #a8edc5);
-      border: 1px solid #8ce2b0;
-      border-radius: 23px;
-      box-shadow: 0 15px 40px rgba(26,177,96,.1);
-      animation: resultIn .3s ease;
+      background: linear-gradient(145deg,#dcffea,#a8edc5);
+      border-radius: 22px;
     }
 
-    .sending-top {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .processing-orbit {
-      position: relative;
-      width: 59px;
-      height: 59px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      background: rgba(255,255,255,.45);
-      border-radius: 19px;
-    }
-
-    .processing-orbit::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 3px solid rgba(12,126,65,.13);
-      border-top-color: #109753;
-      border-right-color: #109753;
-      border-radius: 50%;
-      animation: spin .85s linear infinite;
-    }
-
-    .sending-top h2 {
+    .sending-card h2 {
       margin: 0;
       font-size: 20px;
-      letter-spacing: -.5px;
     }
 
-    .sending-top p {
-      margin: 5px 0 0;
+    .sending-card p {
       color: #3c7c59;
-      font-size: 9px;
+      font-size: 10px;
       line-height: 1.5;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 19px 2px 8px;
-      color: #35734f;
-      font-size: 8px;
-      font-weight: 850;
     }
 
     .progress-track {
@@ -1002,255 +606,74 @@
     .progress-fill {
       width: 10%;
       height: 100%;
-      background: linear-gradient(90deg, #16a65c, #075f32);
+      background: #109753;
       border-radius: inherit;
-      transition: width .65s ease;
+      transition: width .6s;
     }
 
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      margin-top: 16px;
-    }
-
-    .process-step {
-      padding-top: 9px;
-      color: #69977c;
-      border-top: 2px solid rgba(7,83,40,.1);
-      font-size: 7px;
-      font-weight: 750;
-      line-height: 1.35;
-      text-align: center;
-      transition: .2s;
-    }
-
-    .process-step.active {
-      color: #075c30;
-      border-color: #159957;
-    }
-
-    .process-step.done {
-      color: #2f7650;
-      border-color: #61b787;
-    }
-
-    .cancel-process {
-      width: 100%;
-      margin-top: 14px;
-      padding: 9px;
-      color: #397556;
-      background: rgba(255,255,255,.35);
-      border: 1px solid rgba(12,100,52,.12);
-      border-radius: 10px;
-      font-size: 9px;
-      font-weight: 800;
-    }
-
-    /* Başarı ekranı */
     .result-card {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
       margin-top: 10px;
+      padding: 18px 15px;
       color: #14231a;
       background: #f8fcf9;
-      border: 1px solid #d9ebe0;
-      border-radius: 24px;
-      box-shadow: 0 20px 45px rgba(0,0,0,.17);
-      animation: resultIn .4s ease;
-    }
-
-    .success-head {
-      position: relative;
-      padding: 22px 16px 20px;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(255,255,255,.65), transparent 13rem),
-        linear-gradient(145deg, #d7fbe5, #b8efd0);
-      border-bottom: 1px solid #cce8d7;
-    }
-
-    .success-profile {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .avatar-box {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      flex: 0 0 auto;
-    }
-
-    .result-avatar-button {
-      width: 78px;
-      height: 78px;
-      padding: 0;
-      background: transparent;
-      border: 0;
       border-radius: 22px;
-    }
-
-    .result-avatar {
-      width: 78px;
-      height: 78px;
-      display: block;
-      object-fit: cover;
-      background: #dcf4e6;
-      border: 4px solid rgba(255,255,255,.95);
-      border-radius: 22px;
-      box-shadow: 0 8px 24px rgba(22,87,49,.16);
     }
 
     .success-check {
-      position: absolute;
-      right: -4px;
-      bottom: -4px;
-      width: 29px;
-      height: 29px;
+      width: 54px;
+      height: 54px;
       display: grid;
       place-items: center;
-      color: white;
+      margin-bottom: 12px;
+      color: #fff;
       background: #13a65c;
-      border: 4px solid #e3f8ec;
-      border-radius: 50%;
-      animation: checkPop .45s .12s both;
-      pointer-events: none;
-    }
-
-    .success-kicker {
-      color: #14874d;
-      font-size: 7px;
+      border-radius: 18px;
+      font-size: 27px;
       font-weight: 950;
-      letter-spacing: 1px;
     }
 
-    .success-profile h2 {
-      margin: 5px 0 4px;
+    .result-card h2 {
+      margin: 0;
       color: #0b3d22;
       font-size: 27px;
-      letter-spacing: -.9px;
     }
 
-    .success-profile p {
-      margin: 0;
-      color: #4b7b60;
-      font-size: 9px;
-      line-height: 1.45;
+    .contact-message {
+      margin: 7px 0 15px;
+      padding: 11px;
+      color: #0d8548;
+      background: #e9f8ef;
+      border: 1px solid #d3eddd;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.5;
     }
 
-    .result-body {
-      padding: 15px;
-    }
-
-    .amount-highlight {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 13px;
-      background: #eef7f1;
-      border: 1px solid #deebe2;
-      border-radius: 13px;
-    }
-
-    .amount-highlight span {
-      color: #708076;
-      font-size: 9px;
-    }
-
-    .amount-highlight strong {
+    .result-amount {
+      margin: 12px 0;
       color: #10834a;
-      font-size: 18px;
-      letter-spacing: -.4px;
-    }
-
-    .receipt {
-      margin-top: 11px;
-      padding: 2px 12px;
-      border: 1px solid #e2eae5;
-      border-radius: 13px;
+      font-size: 25px;
+      font-weight: 950;
     }
 
     .receipt-row {
-      min-height: 37px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 11px;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid #e2eae5;
       font-size: 9px;
     }
 
-    .receipt-row + .receipt-row {
-      border-top: 1px solid #e8eeea;
-    }
-
-    .receipt-row > span {
+    .receipt-row span {
       color: #7c8981;
     }
 
     .receipt-row strong {
       max-width: 65%;
-      overflow: hidden;
-      color: #34473b;
-      font-size: 9px;
       text-align: right;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .reference-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .copy-reference {
-      width: 24px;
-      height: 24px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      color: #6e7e73;
-      background: #edf3ef;
-      border: 0;
-      border-radius: 7px;
-    }
-
-    .delivery-notice {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 12px;
-      color: #39684c;
-      background: #e9f8ef;
-      border: 1px solid #d3eddd;
-      border-radius: 12px;
-    }
-
-    .delivery-notice svg {
-      flex: 0 0 auto;
-    }
-
-    .delivery-notice strong {
-      display: block;
-      color: #0d8548;
-      font-size: 10px;
-    }
-
-    .delivery-notice span {
-      display: block;
-      margin-top: 3px;
-      font-size: 8px;
-    }
-
-    .countdown {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: .6px;
+      overflow-wrap: anywhere;
     }
 
     .result-actions {
@@ -1262,12 +685,7 @@
 
     .result-action {
       min-height: 41px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #516158;
-      background: white;
+      background: #fff;
       border: 1px solid #dce5df;
       border-radius: 11px;
       font-size: 9px;
@@ -1275,33 +693,13 @@
     }
 
     .result-action.primary {
-      color: white;
+      color: #fff;
       background: #17271d;
-      border-color: #17271d;
     }
 
-    .particles {
-      position: absolute;
-      z-index: 4;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .particle {
-      position: absolute;
-      top: 35px;
-      width: 6px;
-      height: 10px;
-      background: var(--particle-color);
-      border-radius: 2px;
-      animation: confetti 1.45s var(--delay) ease-out both;
-    }
-
-    /* Güven kartları */
     .trust-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3,1fr);
       gap: 6px;
       margin-top: 10px;
     }
@@ -1313,11 +711,6 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       text-align: center;
-    }
-
-    .trust-item svg {
-      margin-bottom: 5px;
-      color: var(--green);
     }
 
     .trust-item strong {
@@ -1332,23 +725,19 @@
       font-size: 7px;
     }
 
-    /* Geçmiş ve hareketler */
-    .history-card,
-    .activity-card,
-    .faq-card {
+    .history-card {
       margin-top: 12px;
       padding: 15px 13px 9px;
-      background: color-mix(in srgb, var(--surface) 93%, transparent);
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 19px;
     }
 
     .section-heading {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 2px 11px;
+      padding-bottom: 9px;
     }
 
     .section-heading h2 {
@@ -1356,192 +745,43 @@
       font-size: 12px;
     }
 
-    .section-heading > span {
+    .section-heading span {
       color: var(--muted);
       font-size: 8px;
-      font-weight: 750;
     }
 
-    .history-tools {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 9px;
-    }
-
-    .history-search-wrap {
-      position: relative;
-      flex: 1;
-    }
-
-    .history-search {
-      width: 100%;
-      height: 36px;
-      padding: 0 10px 0 32px;
-      color: var(--text);
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      outline: none;
-      font-size: 11px;
-    }
-
-    .history-search-wrap svg {
-      position: absolute;
-      top: 50%;
-      left: 10px;
-      color: var(--muted);
-      transform: translateY(-50%);
-    }
-
-    .small-tool {
-      height: 36px;
-      padding: 0 10px;
-      color: var(--muted);
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 8px;
-      font-weight: 800;
-    }
-
-    .history-filters {
-      display: flex;
-      gap: 5px;
-      margin-bottom: 5px;
-    }
-
-    .history-filter {
-      padding: 6px 10px;
-      color: var(--muted);
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      font-size: 8px;
-      font-weight: 800;
-    }
-
-    .history-filter.active {
-      color: var(--green);
-      background: rgba(var(--green-rgb), .07);
-      border-color: rgba(var(--green-rgb), .12);
-    }
-
-    .history-row,
-    .activity-row {
-      width: 100%;
+    .history-row {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 11px 2px;
-      color: var(--text);
-      background: transparent;
-      border: 0;
       border-top: 1px solid var(--line);
-      text-align: left;
-      animation: panelIn .25s ease;
     }
 
-    .history-row:hover {
-      background: rgba(var(--green-rgb), .025);
-    }
-
-    .row-icon {
-      width: 33px;
-      height: 33px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      color: var(--green);
-      background: rgba(var(--green-rgb), .07);
-      border: 1px solid rgba(var(--green-rgb), .1);
-      border-radius: 10px;
-      font-size: 9px;
-      font-weight: 900;
-    }
-
-    .row-icon.uc {
-      color: var(--warning);
-      background: rgba(242,199,92,.07);
-      border-color: rgba(242,199,92,.1);
-      font-size: 8px;
-    }
-
-    .row-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .row-info strong {
+    .history-row strong {
       display: block;
-      overflow: hidden;
       font-size: 9px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
-    .row-info span {
+    .history-row small {
       display: block;
       margin-top: 4px;
       color: var(--muted);
-      font-size: 7px;
+      font-size: 8px;
     }
 
-    .row-value {
+    .history-row .history-value {
+      margin-left: auto;
+      color: var(--green);
       text-align: right;
     }
 
-    .row-value strong {
-      display: block;
-      font-size: 9px;
-    }
-
-    .row-value span {
-      display: block;
-      margin-top: 4px;
-      color: var(--green);
-      font-size: 7px;
-    }
-
     .empty-state {
-      padding: 23px 10px;
+      padding: 20px 8px;
       color: var(--muted);
       font-size: 9px;
       line-height: 1.6;
       text-align: center;
-    }
-
-    /* SSS */
-    .faq-item {
-      border-top: 1px solid var(--line);
-    }
-
-    .faq-item summary {
-      padding: 13px 2px;
-      cursor: pointer;
-      font-size: 10px;
-      font-weight: 750;
-      list-style: none;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: "+";
-      float: right;
-      color: var(--green);
-    }
-
-    .faq-item[open] summary::after {
-      content: "−";
-    }
-
-    .faq-item p {
-      margin: -2px 2px 13px;
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.65;
     }
 
     .page-footer {
@@ -1556,28 +796,112 @@
       color: var(--text);
     }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 8px 0;
+    /* Giriş ekranı */
+    body.access-open {
+      overflow: hidden;
     }
 
-    .footer-links button,
-    .footer-links a {
-      padding: 0;
-      color: var(--green);
-      background: none;
+    .access-screen {
+      position: fixed;
+      z-index: 300;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 50% 0%,rgba(59,221,139,.14),transparent 28rem),
+        rgba(4,10,6,.97);
+    }
+
+    .access-card {
+      width: min(100%,390px);
+      padding: 25px 20px 20px;
+      color: var(--text);
+      background: #101712;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 24px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.45);
+    }
+
+    .access-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .access-card h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.6px;
+    }
+
+    .access-description {
+      margin: 8px 0 20px;
+      color: #84948a;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .access-field {
+      display: block;
+      margin-bottom: 13px;
+    }
+
+    .access-field span {
+      display: block;
+      margin: 0 2px 7px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .access-field input {
+      width: 100%;
+      height: 50px;
+      padding: 0 13px;
+      color: #f2f8f4;
+      background: #0a110d;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 12px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .access-primary,
+    .access-secondary {
+      width: 100%;
+      min-height: 47px;
+      margin-top: 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .access-primary {
+      color: #062412;
+      background: linear-gradient(135deg,#52e699,#24b96c);
       border: 0;
-      font-size: 8px;
-      text-decoration: none;
+    }
+
+    .access-secondary {
+      color: #84948a;
+      background: #151f18;
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .access-error {
+      min-height: 18px;
+      display: block;
+      margin: 5px 2px;
+      color: #ff7777;
+      font-size: 10px;
     }
 
     /* Pencereler */
     dialog {
-      width: min(calc(100% - 26px), 440px);
-      max-height: min(88dvh, 700px);
+      width: min(calc(100% - 26px),460px);
+      max-height: 88dvh;
       padding: 0;
       overflow: auto;
       color: var(--text);
@@ -1609,8 +933,6 @@
     .dialog-close {
       width: 32px;
       height: 32px;
-      display: grid;
-      place-items: center;
       color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -1620,49 +942,6 @@
 
     .dialog-body {
       padding: 15px 18px 19px;
-    }
-
-    .help-item {
-      display: flex;
-      gap: 11px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .help-number {
-      width: 28px;
-      height: 28px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      color: var(--green);
-      background: rgba(var(--green-rgb), .08);
-      border-radius: 9px;
-      font-size: 9px;
-      font-weight: 900;
-    }
-
-    .help-item strong {
-      display: block;
-      font-size: 10px;
-    }
-
-    .help-item p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.6;
-    }
-
-    .dialog-note {
-      margin-top: 14px;
-      padding: 11px;
-      color: var(--muted);
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      font-size: 9px;
-      line-height: 1.6;
     }
 
     .dialog-button {
@@ -1683,149 +962,117 @@
       border-color: var(--green);
     }
 
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
+    .session-name {
+      margin: 0;
+      font-size: 20px;
     }
 
-    .setting-row strong {
-      display: block;
+    .session-role {
+      margin: 6px 0 17px;
+      color: var(--muted);
       font-size: 10px;
     }
 
-    .setting-row p {
-      margin: 5px 0 0;
+    /* Admin paneli */
+    .admin-panel-summary {
+      margin: 0 0 12px;
       color: var(--muted);
-      font-size: 8px;
-      line-height: 1.5;
+      font-size: 10px;
+      line-height: 1.6;
     }
 
-    .switch {
-      position: relative;
-      width: 43px;
-      height: 25px;
-      flex: 0 0 auto;
-    }
-
-    .switch input {
-      position: absolute;
-      opacity: 0;
-    }
-
-    .switch-track {
-      position: absolute;
-      inset: 0;
-      background: var(--input);
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .switch-track::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 17px;
-      height: 17px;
-      background: var(--muted);
-      border-radius: 50%;
-      transition: .2s;
-    }
-
-    .switch input:checked + .switch-track {
-      background: rgba(var(--green-rgb), .18);
-      border-color: rgba(var(--green-rgb), .35);
-    }
-
-    .switch input:checked + .switch-track::after {
-      background: var(--green);
-      transform: translateX(18px);
-    }
-
-    .avatar-dialog-content {
-      text-align: center;
-    }
-
-    .dialog-avatar {
-      width: 145px;
-      height: 145px;
-      object-fit: cover;
+    .admin-request {
+      margin-bottom: 11px;
+      padding: 13px;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 28px;
-      box-shadow: 0 15px 40px rgba(0,0,0,.18);
+      border-radius: 14px;
     }
 
-    .avatar-dialog-content h3 {
-      margin: 15px 0 5px;
-      font-size: 18px;
+    .admin-request-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .avatar-dialog-content p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    .qr-image {
-      width: 210px;
-      height: 210px;
+    .admin-request-head strong {
       display: block;
-      margin: 5px auto 15px;
-      padding: 10px;
-      background: white;
-      border-radius: 17px;
+      color: var(--green);
+      font-size: 13px;
     }
 
-    .share-url {
+    .admin-request-head small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .admin-request-amount {
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .admin-request-info {
+      margin: 5px 0;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-request-info b {
+      color: var(--text);
+    }
+
+    .admin-request textarea {
+      width: 100%;
+      min-height: 90px;
+      margin-top: 9px;
       padding: 10px;
-      overflow: hidden;
+      resize: vertical;
+      color: var(--text);
+      background: var(--input);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      font-size: 10px;
+      line-height: 1.55;
+    }
+
+    .admin-request-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .admin-whatsapp {
+      min-height: 41px;
+      color: #fff;
+      background: #1fae59;
+      border: 0;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .admin-request-delete {
+      width: 41px;
       color: var(--muted);
       background: var(--input);
       border: 1px solid var(--line);
       border-radius: 10px;
-      font-size: 8px;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .transaction-detail {
-      margin: 0;
-    }
-
-    .transaction-detail div {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 9px;
-    }
-
-    .transaction-detail dt {
-      color: var(--muted);
-    }
-
-    .transaction-detail dd {
-      max-width: 65%;
-      margin: 0;
-      overflow-wrap: anywhere;
-      font-weight: 800;
-      text-align: right;
     }
 
     .toast {
       position: fixed;
-      z-index: 100;
+      z-index: 400;
       left: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom));
-      width: max-content;
+      bottom: max(22px,env(safe-area-inset-bottom));
       max-width: calc(100% - 32px);
       padding: 12px 16px;
       color: #eaf8ef;
@@ -1837,404 +1084,254 @@
       font-weight: 750;
       text-align: center;
       transform: translateX(-50%);
-      animation: toastIn .25s ease;
     }
 
-    @keyframes brandShine {
-      0%, 65% { transform: translateX(-120%); }
-      100% { transform: translateX(120%); }
-    }
-
-    @keyframes pulse {
-      from { opacity: 1; transform: scale(.65); }
-      to { opacity: 0; transform: scale(1.7); }
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes skeleton {
-      to { transform: translateX(100%); }
-    }
-
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes resultIn {
-      from { opacity: 0; transform: translateY(9px) scale(.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes checkPop {
-      from { opacity: 0; transform: scale(.2) rotate(-25deg); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes shake {
-      0%,100% { transform: translateX(0); }
-      35% { transform: translateX(-3px); }
-      70% { transform: translateX(3px); }
-    }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 8px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-
-    @keyframes confetti {
-      0% { opacity: 1; transform: translate(-50%, 0) rotate(0); }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--x)), var(--y)) rotate(var(--rotation));
+    @media (max-width:385px) {
+      .page {
+        padding-inline: 8px;
       }
-    }
 
-    @media (max-width: 385px) {
-      .page { padding-inline: 8px; }
-      .app { padding: 8px; }
-      .brand-subtitle { letter-spacing: .5px; }
-      .top-actions { gap: 4px; }
-      .icon-button, .language-button { width: 33px; height: 33px; }
-      .tab { gap: 5px; font-size: 10px; }
-      .hero { padding-inline: 14px; }
-      .hero h1 { font-size: 23px; }
-      .form-card { padding-inline: 13px; }
-      .account-preview { grid-template-columns: 46px minmax(0,1fr) auto; }
-      .preview-avatar-button { width: 46px; height: 46px; }
-      .success-profile h2 { font-size: 24px; }
-    }
+      .brand-subtitle {
+        letter-spacing: .4px;
+      }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
+      .icon-button {
+        width: 33px;
+        height: 33px;
+      }
+
+      .hero h1 {
+        font-size: 22px;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="page">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <path d="M8 3h8l5 9-5 9H8l-5-9 5-9Z" stroke="currentColor" stroke-width="1.8"/>
-            <path d="m8.5 12.5 2.2 2.2 4.8-5.4"
-                  stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+  <!-- Giriş ekranı -->
+  <div class="access-screen" id="accessScreen" role="dialog" aria-modal="true">
+    <div class="access-card">
+      <div class="access-brand">
+        <div class="brand-logo">N</div>
         <div>
           <span class="brand-name">Nexa<span>Drop</span></span>
-          <span class="brand-subtitle" data-i18n="brandSub">DİJİTAL BAKİYE MERKEZİ</span>
+          <span class="brand-subtitle">DİJİTAL BAKİYE MERKEZİ</span>
+        </div>
+      </div>
+
+      <form id="normalAccessForm">
+        <h1>Adını yaz ve devam et</h1>
+        <p class="access-description">
+          Üyelik veya şifre gerekmez. Gönderimlerde admin panelinde görünecek adını yaz.
+        </p>
+
+        <label class="access-field">
+          <span>Adın</span>
+          <input id="normalUserName" type="text"
+                 placeholder="Örneğin Ahmet"
+                 minlength="2" maxlength="30"
+                 autocomplete="name" required>
+        </label>
+
+        <span class="access-error" id="normalAccessError"></span>
+
+        <button class="access-primary" type="submit">Devam et</button>
+        <button class="access-secondary" id="showAdminAccess" type="button">
+          Admin girişi
+        </button>
+      </form>
+
+      <form id="adminAccessForm" hidden>
+        <h1>Admin girişi</h1>
+        <p class="access-description">
+          Yönetici e-posta adresini ve şifreni gir.
+        </p>
+
+        <label class="access-field">
+          <span>Admin e-postası</span>
+          <input id="adminEmail" type="text"
+                 value="receptayyiperdoğan@gmail.com"
+                 autocomplete="username"
+                 autocapitalize="none"
+                 spellcheck="false" required>
+        </label>
+
+        <label class="access-field">
+          <span>Şifre</span>
+          <input id="adminPassword" type="password"
+                 placeholder="Admin şifresi"
+                 autocomplete="current-password" required>
+        </label>
+
+        <span class="access-error" id="adminAccessError"></span>
+
+        <button class="access-primary" type="submit">Panele giriş yap</button>
+        <button class="access-secondary" id="showNormalAccess" type="button">
+          ← Ad ile devam et
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <main class="page" id="mainPage">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">N</div>
+        <div>
+          <span class="brand-name">Nexa<span>Drop</span></span>
+          <span class="brand-subtitle">DİJİTAL BAKİYE MERKEZİ</span>
         </div>
       </div>
 
       <div class="top-actions">
-        <button class="language-button" id="languageButton" type="button" aria-label="Dili değiştir">EN</button>
+        <button class="icon-button session-avatar" id="accountMenuButton"
+                type="button" aria-label="Kullanıcı menüsü" hidden>K</button>
 
-        <button class="icon-button" id="themeButton" type="button" aria-label="Temayı değiştir">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"
-                  stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
+        <button class="icon-button" id="adminPanelButton"
+                type="button" aria-label="Admin paneli" hidden>
+          ▤
+          <span class="request-badge" id="requestBadge" hidden>0</span>
         </button>
 
-        <button class="icon-button" id="soundButton" type="button" aria-label="Sesi aç veya kapat">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M5 9v6h4l5 4V5L9 9H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-            <path class="sound-waves" d="M17 9c1.5 1.7 1.5 4.3 0 6M19.5 6.5c3 3 3 8 0 11"
-                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </button>
-
-        <button class="icon-button" id="settingsButton" type="button" aria-label="Ayarlar">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
-            <path d="M19 13.5v-3l-2-.7a7 7 0 0 0-.7-1.7l.9-1.9-2.1-2.1-1.9.9a7 7 0 0 0-1.7-.7l-.7-2h-3l-.7 2a7 7 0 0 0-1.7.7l-1.9-.9-2.1 2.1.9 1.9a7 7 0 0 0-.7 1.7l-2 .7v3l2 .7a7 7 0 0 0 .7 1.7l-.9 1.9 2.1 2.1 1.9-.9a7 7 0 0 0 1.7.7l.7 2h3l.7-2a7 7 0 0 0 1.7-.7l1.9.9 2.1-2.1-.9-1.9a7 7 0 0 0 .7-1.7l2-.7Z"
-                  transform="translate(1.5 1.5) scale(.87)"
-                  stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          </svg>
-        </button>
+        <button class="icon-button" id="themeButton"
+                type="button" aria-label="Temayı değiştir">☾</button>
       </div>
     </header>
 
     <div class="network-bar" id="networkBar">
       <div class="network-left">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span><strong id="networkTitle">Tüm sistemler</strong> <span id="networkText">çevrimiçi</span></span>
+        <span class="pulse-dot"></span>
+        <span><strong id="networkTitle">Tüm sistemler</strong>
+          <span id="networkText">çevrimiçi</span>
+        </span>
       </div>
-      <div class="network-right">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6l-7-3Z"
-                stroke="currentColor" stroke-width="1.8"/>
-        </svg>
-        <span id="localTime">--:--</span>
-      </div>
+      <span id="localTime">--:--</span>
     </div>
 
     <div class="app">
-      <nav class="tabs" role="tablist" aria-label="Gönderim türü">
-        <button class="tab active" id="robuxTab" type="button" role="tab"
-                aria-selected="true" aria-controls="robuxPanel" data-tab="robux">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="4.5" y="4.5" width="15" height="15" rx="2"
-                  transform="rotate(14 12 12)" stroke="currentColor" stroke-width="2"/>
-            <rect x="9.5" y="9.5" width="5" height="5"
-                  transform="rotate(14 12 12)" fill="currentColor"/>
-          </svg>
-          Robux Gönder
-        </button>
-
-        <button class="tab" id="ucTab" type="button" role="tab"
-                aria-selected="false" aria-controls="ucPanel" data-tab="uc" tabindex="-1">
-          <span class="pubg-mini" aria-hidden="true">PUBG</span>
-          PUBG UC Gönder
-        </button>
+      <nav class="tabs" aria-label="Gönderim türü">
+        <button class="tab active" id="robuxTab"
+                type="button" data-tab="robux">Robux Gönder</button>
+        <button class="tab" id="ucTab"
+                type="button" data-tab="uc">PUBG UC Gönder</button>
       </nav>
 
-      <section class="service-panel robux-theme" id="robuxPanel"
-               role="tabpanel" aria-labelledby="robuxTab"></section>
-
-      <section class="service-panel uc-theme" id="ucPanel"
-               role="tabpanel" aria-labelledby="ucTab" hidden></section>
+      <section class="service-panel" id="robuxPanel"></section>
+      <section class="service-panel uc-theme" id="ucPanel" hidden></section>
 
       <div class="trust-grid">
         <div class="trust-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3 5 6v5c0 4.6 2.9 8.2 7 10 4.1-1.8 7-5.4 7-10V6l-7-3Z"
-                  stroke="currentColor" stroke-width="1.7"/>
-            <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7"/>
-          </svg>
-          <strong data-i18n="trustSecure">Güvenli işlem</strong>
-          <span data-i18n="trustSecureSub">Korumalı bağlantı</span>
+          <strong>Güvenli işlem</strong>
+          <span>Korumalı bağlantı</span>
         </div>
         <div class="trust-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="m13 2-8 12h6l-1 8 9-13h-6V2Z"
-                  stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-          </svg>
-          <strong data-i18n="trustFast">Hızlı teslimat</strong>
-          <span data-i18n="trustFastSub">Otomatik aktarım</span>
+          <strong>Hızlı teslimat</strong>
+          <span>Otomatik aktarım</span>
         </div>
         <div class="trust-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
-            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7"/>
-          </svg>
-          <strong data-i18n="trustActive">7/24 aktif</strong>
-          <span data-i18n="trustActiveSub">Kesintisiz erişim</span>
+          <strong>7/24 aktif</strong>
+          <span>Kesintisiz erişim</span>
         </div>
       </div>
     </div>
 
-    <!-- Kullanıcının kendi geçmişi -->
     <section class="history-card">
       <div class="section-heading">
-        <h2 data-i18n="myHistory">Gönderim geçmişim</h2>
+        <h2>Gönderim geçmişim</h2>
         <span id="historyCount">0</span>
       </div>
-
-      <div class="history-tools">
-        <div class="history-search-wrap">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/>
-            <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-          <input class="history-search" id="historySearch" type="search"
-                 data-i18n-placeholder="historySearch"
-                 placeholder="Hesap veya işlem numarası ara">
-        </div>
-        <button class="small-tool" id="exportHistory" type="button" data-i18n="export">Dışa aktar</button>
-        <button class="small-tool" id="clearHistory" type="button" data-i18n="clear">Temizle</button>
-      </div>
-
-      <div class="history-filters" role="group" aria-label="Geçmiş filtresi">
-        <button class="history-filter active" type="button" data-filter="all" data-i18n="all">Tümü</button>
-        <button class="history-filter" type="button" data-filter="robux">Robux</button>
-        <button class="history-filter" type="button" data-filter="uc">UC</button>
-      </div>
-
       <div id="historyList"></div>
-    </section>
-
-    <!-- Genel hareketler -->
-    <section class="activity-card">
-      <div class="section-heading">
-        <h2 data-i18n="activityTitle">Son gönderimler</h2>
-        <span style="display:flex;align-items:center;gap:5px">
-          <span class="pulse-dot" style="width:5px;height:5px"></span>
-          <span data-i18n="liveActivity">CANLI HAREKETLER</span>
-        </span>
-      </div>
-      <div id="activityList"></div>
-    </section>
-
-    <section class="faq-card">
-      <div class="section-heading">
-        <h2 data-i18n="faqTitle">Sık sorulan sorular</h2>
-      </div>
-      <div id="faqList"></div>
+      <button class="dialog-button" id="clearHistory" type="button">
+        Geçmişi temizle
+      </button>
     </section>
 
     <footer class="page-footer">
-      <strong>NEXADROP DİJİTAL AKTARIM SİSTEMİ</strong>
-      <div class="footer-links">
-        <button id="helpButton" type="button" data-i18n="howItWorks">Nasıl çalışır?</button>
-        <button id="shareSiteButton" type="button" data-i18n="shareSite">Siteyi paylaş</button>
-        <a href="https://www.roblox.com" target="_blank" rel="noopener noreferrer">Roblox</a>
-        <a href="https://www.pubgmobile.com" target="_blank" rel="noopener noreferrer">PUBG Mobile</a>
-      </div>
-      <span data-i18n="footerText">
-        NexaDrop bağımsız bir dijital bakiye arayüzüdür. Roblox, PUBG Mobile ve ilgili
-        markalar kendi sahiplerinin ticari markalarıdır.
-      </span><br>
+      <strong>NEXADROP DİJİTAL AKTARIM SİSTEMİ</strong><br>
+      NexaDrop bağımsız bir dijital bakiye arayüzüdür.
+      Roblox ve PUBG Mobile markaları kendi sahiplerine aittir.<br>
       © <span id="currentYear"></span> NexaDrop
     </footer>
   </main>
 
-  <!-- Yardım -->
-  <dialog id="helpDialog">
+  <!-- Kullanıcı menüsü -->
+  <dialog id="accountDialog">
     <div class="dialog-head">
-      <h2 data-i18n="howItWorks">Nasıl çalışır?</h2>
-      <button class="dialog-close" type="button" data-close="helpDialog" aria-label="Kapat">×</button>
-    </div>
-    <div class="dialog-body" id="helpContent"></div>
-  </dialog>
-
-  <!-- Ayarlar -->
-  <dialog id="settingsDialog">
-    <div class="dialog-head">
-      <h2 data-i18n="settings">Ayarlar</h2>
-      <button class="dialog-close" type="button" data-close="settingsDialog" aria-label="Kapat">×</button>
+      <h2>Kullanıcı menüsü</h2>
+      <button class="dialog-close" type="button"
+              data-close="accountDialog">×</button>
     </div>
     <div class="dialog-body">
-      <div class="setting-row">
-        <div>
-          <strong data-i18n="privacyMode">Gizlilik modu</strong>
-          <p data-i18n="privacyDesc">Yeni taslakları ve geçmişi bu cihazda saklama.</p>
-        </div>
-        <label class="switch">
-          <input id="privacyToggle" type="checkbox">
-          <span class="switch-track"></span>
-        </label>
-      </div>
+      <h3 class="session-name" id="sessionName"></h3>
+      <p class="session-role" id="sessionRole"></p>
 
-      <div class="setting-row">
-        <div>
-          <strong data-i18n="soundEffects">Başarı sesi</strong>
-          <p data-i18n="soundDesc">Gönderim tamamlanınca kısa bir ses çal.</p>
-        </div>
-        <label class="switch">
-          <input id="soundToggle" type="checkbox">
-          <span class="switch-track"></span>
-        </label>
-      </div>
+      <button class="dialog-button primary" id="menuAdminPanel"
+              type="button" hidden>Admin panelini aç</button>
 
-      <div class="setting-row">
-        <div>
-          <strong data-i18n="animations">Animasyonlar</strong>
-          <p data-i18n="animationsDesc">Hareketleri ve geçiş efektlerini göster.</p>
-        </div>
-        <label class="switch">
-          <input id="motionToggle" type="checkbox">
-          <span class="switch-track"></span>
-        </label>
-      </div>
+      <button class="dialog-button" id="menuAdminLogin" type="button">
+        Admin olarak giriş yap
+      </button>
 
-      <button class="dialog-button" id="clearLocalData" type="button" data-i18n="clearLocalData">
-        Bu cihazdaki kayıtları temizle
+      <button class="dialog-button" id="logoutButton" type="button">
+        Çıkış yap / adı değiştir
       </button>
     </div>
   </dialog>
 
-  <!-- Avatar önizleme -->
-  <dialog id="avatarDialog">
+  <!-- Admin paneli -->
+  <dialog id="adminDialog">
     <div class="dialog-head">
-      <h2 data-i18n="accountPreview">Hesap önizlemesi</h2>
-      <button class="dialog-close" type="button" data-close="avatarDialog" aria-label="Kapat">×</button>
+      <h2>Admin paneli</h2>
+      <button class="dialog-close" type="button"
+              data-close="adminDialog">×</button>
     </div>
-    <div class="dialog-body avatar-dialog-content">
-      <img class="dialog-avatar" id="dialogAvatar" alt="Hesap avatarı">
-      <h3 id="dialogAvatarName"></h3>
-      <p id="dialogAvatarMeta"></p>
-      <button class="dialog-button" id="dialogCopyAccount" type="button" data-i18n="copyAccount">
-        Hesap bilgisini kopyala
-      </button>
-      <a class="dialog-button primary" id="dialogOfficialProfile"
-         href="#" target="_blank" rel="noopener noreferrer"
-         style="display:flex;align-items:center;justify-content:center;text-decoration:none"
-         data-i18n="officialProfile">Resmî profili aç</a>
-    </div>
-  </dialog>
 
-  <!-- Site paylaşımı -->
-  <dialog id="shareDialog">
-    <div class="dialog-head">
-      <h2 data-i18n="shareSite">Siteyi paylaş</h2>
-      <button class="dialog-close" type="button" data-close="shareDialog" aria-label="Kapat">×</button>
-    </div>
     <div class="dialog-body">
-      <img class="qr-image" id="qrImage" alt="Site QR kodu">
-      <div class="share-url" id="shareUrl"></div>
-      <button class="dialog-button primary" id="nativeShareSite" type="button" data-i18n="shareNow">
-        Şimdi paylaş
+      <p class="admin-panel-summary">
+        Kullanıcıların adı, telefon numarası ve gönderim bilgileri burada görünür.
+        Mesajı düzenleyip WhatsApp üzerinden kullanıcıya ulaşabilirsin.
+      </p>
+
+      <button class="dialog-button" id="clearAdminRequests" type="button">
+        Panel kayıtlarını temizle
       </button>
-      <button class="dialog-button" id="copySiteLink" type="button" data-i18n="copyLink">
-        Bağlantıyı kopyala
-      </button>
+
+      <div id="adminRequestList" style="margin-top:14px"></div>
     </div>
   </dialog>
 
-  <!-- Geçmiş işlem detayı -->
-  <dialog id="transactionDialog">
-    <div class="dialog-head">
-      <h2 data-i18n="transactionDetails">İşlem detayları</h2>
-      <button class="dialog-close" type="button" data-close="transactionDialog" aria-label="Kapat">×</button>
-    </div>
-    <div class="dialog-body">
-      <dl class="transaction-detail" id="transactionDetails"></dl>
-      <button class="dialog-button" id="detailReceipt" type="button" data-i18n="downloadReceipt">
-        Dekontu indir
-      </button>
-      <button class="dialog-button" id="detailShare" type="button" data-i18n="shareTransaction">
-        İşlemi paylaş
-      </button>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
 
   <script>
     "use strict";
 
-    /* ---------- Yardımcılar ---------- */
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
     const formatter = new Intl.NumberFormat("tr-TR");
 
-    const icons = {
-      user: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.7-4 3.3-6 7.5-6s6.8 2 7.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-      phone: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10 5h4M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-      lock: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg>`,
-      arrow: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      copy: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8"/></svg>`,
-      external: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-      download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m-4-4 4 4 4-4M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      print: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
-      share: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.7"/><path d="m8.7 10.7 6.6-4M8.7 13.3l6.6 4" stroke="currentColor" stroke-width="1.7"/></svg>`
-    };
+    const ADMIN_EMAIL = "receptayyiperdoğan@gmail.com";
+    const ADMIN_PASSWORD = "ruhi123";
+
+    const SESSION_KEY = "nexadrop_session_v1";
+    const REQUESTS_KEY = "nexadrop_admin_requests_v1";
+    const HISTORY_KEY = "nexadrop_history_v1";
+
+    let toastTimer;
+    let currentSession = safeParse(SESSION_KEY, null);
+    let adminRequests = safeParse(REQUESTS_KEY, []);
+    let transactions = safeParse(HISTORY_KEY, []);
+
+    if (!Array.isArray(adminRequests)) adminRequests = [];
+    if (!Array.isArray(transactions)) transactions = [];
+
+    const adminChannel = "BroadcastChannel" in window
+      ? new BroadcastChannel("nexadrop_admin_requests")
+      : null;
 
     function safeParse(key, fallback) {
       try {
-        const value = JSON.parse(localStorage.getItem(key));
-        return value ?? fallback;
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
       } catch {
         return fallback;
       }
@@ -2247,1420 +1344,13 @@
     }
 
     function escapeHTML(value = "") {
-      return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;",
-        '"': "&quot;", "'": "&#039;"
-      })[character]);
-    }
-
-    /* ---------- Ayarlar ve çeviriler ---------- */
-    const settings = Object.assign({
-      lang: "tr",
-      theme: "dark",
-      sound: false,
-      privacy: false,
-      motion: true
-    }, safeParse("nexadrop_settings_v3", {}));
-
-    let historyFilter = "all";
-    let transactions = safeParse("nexadrop_history_v3", []);
-    if (!Array.isArray(transactions)) transactions = [];
-    transactions = transactions.slice(0, 30);
-
-    let currentDialogTransaction = null;
-    let currentAvatarIdentity = null;
-    let toastTimer;
-
-    const translations = {
-      tr: {
-        brandSub: "DİJİTAL BAKİYE MERKEZİ",
-        onlineTitle: "Tüm sistemler",
-        online: "çevrimiçi",
-        offlineTitle: "Bağlantı",
-        offline: "çevrimdışı",
-        verified: "DOĞRULANMIŞ ALTYAPI",
-        fast: "Hızlı aktarım",
-        robuxTitle: "Robux Gönder",
-        ucTitle: "PUBG UC Gönder",
-        robuxDesc: "Roblox hesabına dijital bakiye aktar",
-        ucDesc: "PUBG Mobile hesabına UC bakiyesi aktar",
-        delivery: "Teslimat",
-        automatic: "Otomatik işlem",
-        passwordless: "Şifresiz",
-        byId: "ID ile",
-        secureTransfer: "Güvenli aktarım",
-        formTitle: "Gönderim detayları",
-        formSub: "Hesap ve bakiye bilgilerini eksiksiz gir.",
-        secureForm: "GÜVENLİ FORM",
-        username: "Roblox kullanıcı adı",
-        usernameHint: "Yazınca profil otomatik bulunur",
-        pubgId: "PUBG Mobile oyuncu ID",
-        pubgIdHint: "Profilindeki sayısal ID",
-        usernamePlaceholder: "Kullanıcı adını yaz",
-        amountRobux: "Kaç Robux göndermek istiyorsun?",
-        amountUC: "Kaç UC göndermek istiyorsun?",
-        amountHint: "Miktarı seç veya yaz",
-        phone: "Telefon numarası",
-        phoneHint: "İşlem bildirimi için",
-        advanced: "Gelişmiş seçenekler",
-        notePlaceholder: "İsteğe bağlı işlem notu",
-        confirm: "Hesap bilgilerini ve gönderim miktarını kontrol ettim.",
-        amountSummary: "Gönderim miktarı",
-        fee: "İşlem ücreti",
-        eta: "Tahmini teslimat",
-        max10: "En fazla 10 dakika",
-        sendRobux: "Güvenli Robux Gönder",
-        sendUC: "Güvenli UC Gönder",
-        securityNote: "Hesap şifren istenmez. Şifreni ve doğrulama kodlarını kimseyle paylaşma.",
-        sending: "Gönderiliyor...",
-        cancel: "İşlemi iptal et",
-        successKicker: "İŞLEM BAŞARIYLA TAMAMLANDI",
-        successTitle: "Gönderildi!",
-        robuxSuccess: "Robux aktarımı teslimat sırasına alındı.",
-        ucSuccess: "UC aktarımı teslimat sırasına alındı.",
-        sentBalance: "Gönderilen bakiye",
-        account: "Hesap",
-        robloxAccount: "Roblox hesabı",
-        phoneMasked: "Telefon",
-        reference: "İşlem numarası",
-        date: "İşlem zamanı",
-        status: "Durum",
-        sent: "Gönderildi",
-        deliveryWindow: "Tahmini teslimat penceresi",
-        downloadReceipt: "Dekontu indir",
-        print: "Yazdır",
-        share: "Paylaş",
-        newTransfer: "Yeni gönderim",
-        trustSecure: "Güvenli işlem",
-        trustSecureSub: "Korumalı bağlantı",
-        trustFast: "Hızlı teslimat",
-        trustFastSub: "Otomatik aktarım",
-        trustActive: "7/24 aktif",
-        trustActiveSub: "Kesintisiz erişim",
-        myHistory: "Gönderim geçmişim",
-        historySearch: "Hesap veya işlem numarası ara",
-        export: "Dışa aktar",
-        clear: "Temizle",
-        all: "Tümü",
-        activityTitle: "Son gönderimler",
-        liveActivity: "CANLI HAREKETLER",
-        faqTitle: "Sık sorulan sorular",
-        howItWorks: "Nasıl çalışır?",
-        shareSite: "Siteyi paylaş",
-        footerText: "NexaDrop bağımsız bir dijital bakiye arayüzüdür. Roblox, PUBG Mobile ve ilgili markalar kendi sahiplerinin ticari markalarıdır.",
-        settings: "Ayarlar",
-        privacyMode: "Gizlilik modu",
-        privacyDesc: "Yeni taslakları ve geçmişi bu cihazda saklama.",
-        soundEffects: "Başarı sesi",
-        soundDesc: "Gönderim tamamlanınca kısa bir ses çal.",
-        animations: "Animasyonlar",
-        animationsDesc: "Hareketleri ve geçiş efektlerini göster.",
-        clearLocalData: "Bu cihazdaki kayıtları temizle",
-        accountPreview: "Hesap önizlemesi",
-        copyAccount: "Hesap bilgisini kopyala",
-        officialProfile: "Resmî profili aç",
-        shareNow: "Şimdi paylaş",
-        copyLink: "Bağlantıyı kopyala",
-        transactionDetails: "İşlem detayları",
-        shareTransaction: "İşlemi paylaş",
-        searching: "Roblox hesabı aranıyor...",
-        accountFound: "Hesap bulundu",
-        accountNotFound: "Profil bulunamadı; bilgiyi kontrol et",
-        lookupOffline: "Profil kontrolü için internete bağlan",
-        idReady: "ID biçimi kullanıma hazır",
-        justNow: "Az önce",
-        noHistory: "Henüz gönderim yok. İlk işlemini tamamladığında burada görünecek.",
-        noSearch: "Aramana uygun işlem bulunamadı.",
-        copied: "Panoya kopyalandı.",
-        refCopied: "İşlem numarası kopyalandı.",
-        cancelled: "Gönderim işlemi iptal edildi.",
-        successToast: "Gönderim işlemi başarıyla tamamlandı.",
-        downloaded: "Dekont cihazına indirildi.",
-        linkCopied: "Site bağlantısı kopyalandı.",
-        historyCleared: "Gönderim geçmişi temizlendi.",
-        localCleared: "Bu cihazdaki kayıtlar temizlendi.",
-        confirmClear: "Tüm gönderim geçmişi silinsin mi?",
-        noConnection: "Gönderim için internet bağlantını kontrol et.",
-        receiptDownloaded: "Dekont hazırlandı.",
-        remaining: "kaldı",
-        completedWindow: "Teslimat penceresi tamamlandı",
-        invalidUsername: "Geçerli bir Roblox kullanıcı adı gir.",
-        invalidId: "Oyuncu ID 5–15 rakamdan oluşmalıdır.",
-        invalidAmount: "1–1.000.000 arasında geçerli bir miktar gir.",
-        invalidPhone: "05xx xxx xx xx biçiminde geçerli bir numara gir.",
-        confirmError: "Devam etmek için bilgileri kontrol ettiğini onayla.",
-        cannotPrint: "Yazdırma penceresi açılamadı.",
-        globalId: "PUBG Mobile • Global ID",
-        steps: ["Oturum", "Hesap", "Bakiye", "Aktarım", "Onay"]
-      },
-      en: {
-        brandSub: "DIGITAL BALANCE CENTER",
-        onlineTitle: "All systems",
-        online: "online",
-        offlineTitle: "Connection",
-        offline: "offline",
-        verified: "VERIFIED INFRASTRUCTURE",
-        fast: "Fast transfer",
-        robuxTitle: "Send Robux",
-        ucTitle: "Send PUBG UC",
-        robuxDesc: "Transfer digital balance to your Roblox account",
-        ucDesc: "Transfer UC balance to your PUBG Mobile account",
-        delivery: "Delivery",
-        automatic: "Automatic process",
-        passwordless: "Password-free",
-        byId: "Player ID",
-        secureTransfer: "Secure transfer",
-        formTitle: "Transfer details",
-        formSub: "Enter your account and balance details.",
-        secureForm: "SECURE FORM",
-        username: "Roblox username",
-        usernameHint: "Profile is found as you type",
-        pubgId: "PUBG Mobile player ID",
-        pubgIdHint: "Numeric ID on your profile",
-        usernamePlaceholder: "Enter your username",
-        amountRobux: "How much Robux would you like to send?",
-        amountUC: "How much UC would you like to send?",
-        amountHint: "Choose or enter an amount",
-        phone: "Phone number",
-        phoneHint: "For transfer updates",
-        advanced: "Advanced options",
-        notePlaceholder: "Optional transfer note",
-        confirm: "I checked the account details and transfer amount.",
-        amountSummary: "Transfer amount",
-        fee: "Service fee",
-        eta: "Estimated delivery",
-        max10: "Within 10 minutes",
-        sendRobux: "Send Robux Securely",
-        sendUC: "Send UC Securely",
-        securityNote: "Your password is never requested. Keep your password and verification codes private.",
-        sending: "Sending...",
-        cancel: "Cancel transfer",
-        successKicker: "TRANSFER COMPLETED SUCCESSFULLY",
-        successTitle: "Sent!",
-        robuxSuccess: "Your Robux transfer has entered the delivery queue.",
-        ucSuccess: "Your UC transfer has entered the delivery queue.",
-        sentBalance: "Transferred balance",
-        account: "Account",
-        robloxAccount: "Roblox account",
-        phoneMasked: "Phone",
-        reference: "Reference number",
-        date: "Transfer date",
-        status: "Status",
-        sent: "Sent",
-        deliveryWindow: "Estimated delivery window",
-        downloadReceipt: "Download receipt",
-        print: "Print",
-        share: "Share",
-        newTransfer: "New transfer",
-        trustSecure: "Secure transfer",
-        trustSecureSub: "Protected connection",
-        trustFast: "Fast delivery",
-        trustFastSub: "Automatic transfer",
-        trustActive: "Available 24/7",
-        trustActiveSub: "Continuous access",
-        myHistory: "My transfer history",
-        historySearch: "Search account or reference",
-        export: "Export",
-        clear: "Clear",
-        all: "All",
-        activityTitle: "Recent transfers",
-        liveActivity: "LIVE ACTIVITY",
-        faqTitle: "Frequently asked questions",
-        howItWorks: "How does it work?",
-        shareSite: "Share website",
-        footerText: "NexaDrop is an independent digital balance interface. Roblox, PUBG Mobile and related marks belong to their respective owners.",
-        settings: "Settings",
-        privacyMode: "Privacy mode",
-        privacyDesc: "Do not store new drafts and history on this device.",
-        soundEffects: "Success sound",
-        soundDesc: "Play a short sound when the transfer is complete.",
-        animations: "Animations",
-        animationsDesc: "Show motion and transition effects.",
-        clearLocalData: "Clear records on this device",
-        accountPreview: "Account preview",
-        copyAccount: "Copy account details",
-        officialProfile: "Open official profile",
-        shareNow: "Share now",
-        copyLink: "Copy link",
-        transactionDetails: "Transfer details",
-        shareTransaction: "Share transfer",
-        searching: "Searching Roblox account...",
-        accountFound: "Account found",
-        accountNotFound: "Profile not found; check the details",
-        lookupOffline: "Connect to the internet to check the profile",
-        idReady: "ID format is ready",
-        justNow: "Just now",
-        noHistory: "No transfers yet. Your first transfer will appear here.",
-        noSearch: "No transfers match your search.",
-        copied: "Copied to clipboard.",
-        refCopied: "Reference number copied.",
-        cancelled: "Transfer cancelled.",
-        successToast: "Transfer completed successfully.",
-        downloaded: "Receipt downloaded to your device.",
-        linkCopied: "Website link copied.",
-        historyCleared: "Transfer history cleared.",
-        localCleared: "Records on this device cleared.",
-        confirmClear: "Clear all transfer history?",
-        noConnection: "Check your internet connection to continue.",
-        receiptDownloaded: "Receipt prepared.",
-        remaining: "left",
-        completedWindow: "Delivery window completed",
-        invalidUsername: "Enter a valid Roblox username.",
-        invalidId: "Player ID must contain 5–15 digits.",
-        invalidAmount: "Enter a valid amount between 1 and 1,000,000.",
-        invalidPhone: "Enter a valid number in 05xx xxx xx xx format.",
-        confirmError: "Confirm that you checked the details to continue.",
-        cannotPrint: "The print window could not be opened.",
-        globalId: "PUBG Mobile • Global ID",
-        steps: ["Session", "Account", "Balance", "Transfer", "Approval"]
-      }
-    };
-
-    const t = key => translations[settings.lang][key] ?? translations.tr[key] ?? key;
-
-    function saveSettings() {
-      safeSet("nexadrop_settings_v3", settings);
-    }
-
-    /* ---------- Panel HTML ---------- */
-    function robuxLogo(size = 32, inner = "#3bdd8b") {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
-        <rect x="4" y="4" width="16" height="16" rx="2"
-              transform="rotate(14 12 12)" fill="currentColor"/>
-        <rect x="9.3" y="9.3" width="5.4" height="5.4"
-              transform="rotate(14 12 12)" fill="${inner}"/>
-      </svg>`;
-    }
-
-    function panelHTML(type) {
-      const robux = type === "robux";
-      const presets = robux ? [80, 400, 800, 1700] : [60, 325, 660, 1800];
-      const unit = robux ? "ROBUX" : "UC";
-
-      return `
-        <header class="hero">
-          <div class="hero-labels">
-            <span class="verified-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                <path d="m12 3 2.2 2 3-.1.9 2.9 2.5 1.7-.7 2.9.7 2.9-2.5 1.7-.9 2.9-3-.1L12 21l-2.2-2-3 .1-.9-2.9-2.5-1.7.7-2.9-.7-2.9 2.5-1.7.9-2.9 3 .1L12 3Z"
-                      stroke="currentColor" stroke-width="1.4"/>
-                <path d="m8.5 12 2.2 2.2 4.8-4.8"
-                      stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-              <span data-i18n="verified">${t("verified")}</span>
-            </span>
-            <span class="speed-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                <path d="m13 2-8 12h6l-1 8 9-13h-6V2Z"
-                      stroke="currentColor" stroke-width="1.6"/>
-              </svg>
-              <span data-i18n="fast">${t("fast")}</span>
-            </span>
-          </div>
-
-          <div class="hero-main">
-            <div class="service-logo" aria-hidden="true">
-              ${robux
-                ? robuxLogo()
-                : `<span class="pubg-large">PUBG</span>`}
-            </div>
-            <div>
-              <h1 data-i18n="${robux ? "robuxTitle" : "ucTitle"}">
-                ${t(robux ? "robuxTitle" : "ucTitle")}
-              </h1>
-              <p class="hero-description" data-i18n="${robux ? "robuxDesc" : "ucDesc"}">
-                ${t(robux ? "robuxDesc" : "ucDesc")}
-              </p>
-            </div>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric">
-              <strong>1–10 dk</strong>
-              <span data-i18n="delivery">${t("delivery")}</span>
-            </div>
-            <div class="metric">
-              <strong>7/24</strong>
-              <span data-i18n="automatic">${t("automatic")}</span>
-            </div>
-            <div class="metric">
-              <strong data-i18n="${robux ? "passwordless" : "byId"}">
-                ${t(robux ? "passwordless" : "byId")}
-              </strong>
-              <span data-i18n="secureTransfer">${t("secureTransfer")}</span>
-            </div>
-          </div>
-        </header>
-
-        <form class="form-card" id="${type}Form" data-type="${type}" novalidate>
-          <div class="form-heading">
-            <div>
-              <h2 data-i18n="formTitle">${t("formTitle")}</h2>
-              <p data-i18n="formSub">${t("formSub")}</p>
-            </div>
-            <span class="step-badge" data-i18n="secureForm">${t("secureForm")}</span>
-          </div>
-
-          <div class="field">
-            <div class="field-label-row">
-              <label for="${robux ? "robloxUsername" : "pubgId"}"
-                     data-i18n="${robux ? "username" : "pubgId"}">
-                ${t(robux ? "username" : "pubgId")}
-              </label>
-              <span class="field-hint" data-i18n="${robux ? "usernameHint" : "pubgIdHint"}">
-                ${t(robux ? "usernameHint" : "pubgIdHint")}
-              </span>
-            </div>
-            <div class="input-wrap">
-              <span class="input-icon">${robux ? icons.user : icons.copy}</span>
-              <input id="${robux ? "robloxUsername" : "pubgId"}"
-                     data-primary
-                     type="text"
-                     placeholder="${robux ? t("usernamePlaceholder") : "Örn. 5123456789"}"
-                     data-i18n-placeholder="${robux ? "usernamePlaceholder" : ""}"
-                     inputmode="${robux ? "text" : "numeric"}"
-                     autocomplete="off"
-                     autocapitalize="none"
-                     spellcheck="false"
-                     maxlength="${robux ? "20" : "15"}">
-            </div>
-            <span class="error" aria-live="polite"></span>
-          </div>
-
-          <div class="account-preview" data-preview role="status" aria-live="polite" hidden>
-            <button class="preview-avatar-button preview-avatar-open" type="button" aria-label="Avatarı büyüt">
-              <img class="preview-avatar" alt="Hesap avatarı">
-              <span class="available-dot"></span>
-            </button>
-            <div class="preview-copy">
-              <strong class="preview-name"></strong>
-              <span class="preview-meta"></span>
-              <span class="preview-state"></span>
-            </div>
-            <div class="preview-actions">
-              <button class="preview-action copy-account" type="button" aria-label="Hesabı kopyala">
-                ${icons.copy}
-              </button>
-              <a class="preview-action official-profile" href="#" target="_blank"
-                 rel="noopener noreferrer" aria-label="Resmî profil" ${robux ? "" : "hidden"}>
-                ${icons.external}
-              </a>
-            </div>
-          </div>
-
-          <div class="field">
-            <div class="field-label-row">
-              <label for="${type}Amount" data-i18n="${robux ? "amountRobux" : "amountUC"}">
-                ${t(robux ? "amountRobux" : "amountUC")}
-              </label>
-              <span class="field-hint" data-i18n="amountHint">${t("amountHint")}</span>
-            </div>
-            <div class="input-wrap">
-              <span class="input-icon">
-                ${robux
-                  ? robuxLogo(20, "currentColor")
-                  : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="m12 3 8 5v8l-8 5-8-5V8l8-5Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 10 3.5 5 3.5-5" stroke="currentColor" stroke-width="1.8"/></svg>`}
-              </span>
-              <input id="${type}Amount" class="amount-input" type="text"
-                     placeholder="0" inputmode="numeric" autocomplete="off" maxlength="7">
-              <span class="amount-unit">${unit}</span>
-            </div>
-            <div class="quick-amounts">
-              ${presets.map(value => `
-                <button class="quick-amount" type="button" data-amount="${value}" aria-pressed="false">
-                  ${formatter.format(value)} ${robux ? "R$" : "UC"}
-                </button>`).join("")}
-            </div>
-            <span class="error" aria-live="polite"></span>
-          </div>
-
-          <div class="field">
-            <div class="field-label-row">
-              <label for="${type}Phone" data-i18n="phone">${t("phone")}</label>
-              <span class="field-hint" data-i18n="phoneHint">${t("phoneHint")}</span>
-            </div>
-            <div class="input-wrap">
-              <span class="input-icon">${icons.phone}</span>
-              <input id="${type}Phone" class="phone-input" type="tel"
-                     placeholder="05xx xxx xx xx" inputmode="tel"
-                     autocomplete="tel" maxlength="17">
-            </div>
-            <span class="error" aria-live="polite"></span>
-          </div>
-
-          <details class="advanced-options">
-            <summary data-i18n="advanced">${t("advanced")}</summary>
-            <input class="note-input" type="text" maxlength="50"
-                   placeholder="${t("notePlaceholder")}"
-                   data-i18n-placeholder="notePlaceholder">
-          </details>
-
-          <label class="consent">
-            <input class="confirm-input" type="checkbox">
-            <span data-i18n="confirm">${t("confirm")}</span>
-          </label>
-          <span class="error confirm-error" aria-live="polite"></span>
-
-          <div class="order-summary">
-            <div class="summary-row">
-              <span data-i18n="amountSummary">${t("amountSummary")}</span>
-              <strong class="summary-amount">—</strong>
-            </div>
-            <div class="summary-row">
-              <span data-i18n="fee">${t("fee")}</span>
-              <strong class="free-label">₺0,00</strong>
-            </div>
-            <div class="summary-row">
-              <span data-i18n="eta">${t("eta")}</span>
-              <strong data-i18n="max10">${t("max10")}</strong>
-            </div>
-          </div>
-
-          <button class="submit" type="submit">
-            ${icons.lock}
-            <span class="button-text" data-i18n="${robux ? "sendRobux" : "sendUC"}">
-              ${t(robux ? "sendRobux" : "sendUC")}
-            </span>
-            ${icons.arrow}
-          </button>
-
-          <p class="security-note">
-            ${icons.lock}
-            <span data-i18n="securityNote">${t("securityNote")}</span>
-          </p>
-        </form>
-
-        <div class="sending-card" id="${type}Status" role="status" aria-live="polite" hidden>
-          <div class="sending-top">
-            <div class="processing-orbit">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14m-5-5 5 5-5 5" stroke="#0b7a40"
-                      stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <h2 data-i18n="sending">${t("sending")}</h2>
-              <p class="status-text"></p>
-            </div>
-          </div>
-          <div class="progress-meta">
-            <span class="progress-stage"></span>
-            <span class="progress-value">10%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill"></div></div>
-          <div class="process-steps">
-            ${t("steps").map((step, index) => `
-              <div class="process-step ${index === 0 ? "active" : ""}" data-step="${index}">
-                ${step}
-              </div>`).join("")}
-          </div>
-          <button class="cancel-process" type="button" data-i18n="cancel">${t("cancel")}</button>
-        </div>
-
-        <article class="result-card" id="${type}Result" aria-live="polite" hidden>
-          <div class="particles"></div>
-          <div class="success-head">
-            <div class="success-profile">
-              <div class="avatar-box">
-                <button class="result-avatar-button" type="button" aria-label="Avatarı büyüt">
-                  <img class="result-avatar" id="${type}Avatar" alt="Hesap avatarı">
-                </button>
-                <span class="success-check">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path d="m5 12 4 4L19 6" stroke="currentColor"
-                          stroke-width="3" stroke-linecap="round"/>
-                  </svg>
-                </span>
-              </div>
-              <div>
-                <span class="success-kicker" data-i18n="successKicker">${t("successKicker")}</span>
-                <h2 data-i18n="successTitle">${t("successTitle")}</h2>
-                <p data-i18n="${robux ? "robuxSuccess" : "ucSuccess"}">
-                  ${t(robux ? "robuxSuccess" : "ucSuccess")}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="result-body">
-            <div class="amount-highlight">
-              <span data-i18n="sentBalance">${t("sentBalance")}</span>
-              <strong class="result-amount"></strong>
-            </div>
-            <div class="receipt">
-              <div class="receipt-row">
-                <span data-i18n="${robux ? "robloxAccount" : "pubgId"}">
-                  ${t(robux ? "robloxAccount" : "pubgId")}
-                </span>
-                <strong class="result-account"></strong>
-              </div>
-              <div class="receipt-row">
-                <span data-i18n="phoneMasked">${t("phoneMasked")}</span>
-                <strong class="result-phone"></strong>
-              </div>
-              <div class="receipt-row">
-                <span data-i18n="reference">${t("reference")}</span>
-                <div class="reference-wrap">
-                  <strong class="reference"></strong>
-                  <button class="copy-reference" type="button" aria-label="Kopyala">${icons.copy}</button>
-                </div>
-              </div>
-              <div class="receipt-row">
-                <span data-i18n="date">${t("date")}</span>
-                <strong class="transaction-date"></strong>
-              </div>
-              <div class="receipt-row">
-                <span data-i18n="status">${t("status")}</span>
-                <strong style="color:#11894c" data-i18n="sent">${t("sent")}</strong>
-              </div>
-            </div>
-
-            <div class="delivery-notice">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-                <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-              <div>
-                <strong data-i18n="deliveryWindow">${t("deliveryWindow")}</strong>
-                <span><span class="countdown">10:00</span> <span data-i18n="remaining">${t("remaining")}</span></span>
-              </div>
-            </div>
-
-            <div class="result-actions">
-              <button class="result-action download-receipt" type="button">
-                ${icons.download}<span data-i18n="downloadReceipt">${t("downloadReceipt")}</span>
-              </button>
-              <button class="result-action print-receipt" type="button">
-                ${icons.print}<span data-i18n="print">${t("print")}</span>
-              </button>
-              <button class="result-action share-transaction" type="button">
-                ${icons.share}<span data-i18n="share">${t("share")}</span>
-              </button>
-              <button class="result-action primary reset-button" type="button">
-                ${icons.arrow}<span data-i18n="newTransfer">${t("newTransfer")}</span>
-              </button>
-            </div>
-          </div>
-        </article>`;
-    }
-
-    $("#robuxPanel").innerHTML = panelHTML("robux");
-    $("#ucPanel").innerHTML = panelHTML("uc");
-
-    /* ---------- Çeviri uygulama ---------- */
-    function applyTranslations() {
-      document.documentElement.lang = settings.lang;
-      document.title = settings.lang === "tr"
-        ? "NexaDrop | Dijital Bakiye Merkezi"
-        : "NexaDrop | Digital Balance Center";
-
-      $$("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        if (key && translations[settings.lang][key]) {
-          element.textContent = t(key);
-        }
-      });
-
-      $$("[data-i18n-placeholder]").forEach(element => {
-        const key = element.dataset.i18nPlaceholder;
-        if (key) element.placeholder = t(key);
-      });
-
-      $("#languageButton").textContent = settings.lang === "tr" ? "EN" : "TR";
-      $$(".process-step").forEach((step, index) => {
-        step.textContent = t("steps")[index];
-      });
-
-      renderHelp();
-      renderFAQ();
-      renderHistory();
-      updateNetwork();
-      $$("form").forEach(updateSummary);
-      updateCountdowns();
-    }
-
-    /* ---------- Telefon ve form yardımcıları ---------- */
-    function phoneDigits(value) {
-      let digits = value.replace(/\D/g, "");
-      if (digits.startsWith("90") && digits.length > 10) digits = digits.slice(2);
-      if (digits.startsWith("0")) digits = digits.slice(1);
-      return digits.slice(0, 10);
-    }
-
-    function formatPhone(value) {
-      const digits = phoneDigits(value);
-      if (!digits) return "";
-
-      let output = digits;
-      if (digits.length > 3) output = digits.slice(0, 3) + " " + digits.slice(3);
-      if (digits.length > 6) {
-        output = digits.slice(0, 3) + " " + digits.slice(3, 6) + " " + digits.slice(6);
-      }
-      if (digits.length > 8) {
-        output = digits.slice(0, 3) + " " + digits.slice(3, 6) + " " +
-          digits.slice(6, 8) + " " + digits.slice(8);
-      }
-      return "0" + output;
-    }
-
-    function maskPhone(value) {
-      const digits = phoneDigits(value);
-      return digits.length === 10
-        ? "0" + digits.slice(0, 3) + " ••• •• " + digits.slice(-2)
-        : value;
-    }
-
-    function setError(input, message = "") {
-      const field = input.closest(".field");
-      if (!field) return;
-      field.classList.toggle("has-error", Boolean(message));
-      $(".error", field).textContent = message;
-      input.setAttribute("aria-invalid", String(Boolean(message)));
-    }
-
-    function updateSummary(form) {
-      const value = Number($(".amount-input", form).value);
-      const unit = form.dataset.type === "robux" ? "Robux" : "UC";
-      $(".summary-amount", form).textContent = value > 0
-        ? formatter.format(value) + " " + unit
-        : "—";
-    }
-
-    let draftTimer;
-    function saveDraft(form) {
-      clearTimeout(draftTimer);
-      draftTimer = setTimeout(() => {
-        if (settings.privacy) return;
-        const type = form.dataset.type;
-        const draft = {
-          account: $("[data-primary]", form).value,
-          amount: $(".amount-input", form).value,
-          phone: $(".phone-input", form).value,
-          note: $(".note-input", form).value
-        };
-        safeSet("nexadrop_draft_" + type, draft);
-      }, 350);
-    }
-
-    function restoreDraft(form) {
-      if (settings.privacy) return;
-      const draft = safeParse("nexadrop_draft_" + form.dataset.type, null);
-      if (!draft) return;
-
-      $("[data-primary]", form).value = draft.account || "";
-      $(".amount-input", form).value = draft.amount || "";
-      $(".phone-input", form).value = draft.phone || "";
-      $(".note-input", form).value = draft.note || "";
-
-      updateSummary(form);
-      syncPresetButtons(form);
-      if (draft.account) scheduleLookup(form, true);
-    }
-
-    function syncPresetButtons(form) {
-      const amount = $(".amount-input", form).value;
-      $$(".quick-amount", form).forEach(button => {
-        const selected = button.dataset.amount === amount;
-        button.classList.toggle("selected", selected);
-        button.setAttribute("aria-pressed", String(selected));
-      });
-    }
-
-    /* ---------- Avatarlar ---------- */
-    const identityCache = new Map();
-
-    function fallbackAvatar(type, seed = "0") {
-      let hash = 0;
-      for (const character of String(seed)) {
-        hash = ((hash << 5) - hash + character.charCodeAt(0)) | 0;
-      }
-      const variant = Math.abs(hash) % 3;
-      const pubgColors = [
-        ["#fff1b5", "#dba936", "#4d5b50"],
-        ["#e6f0df", "#84915f", "#303f35"],
-        ["#f3dfc3", "#ad7545", "#4b4036"]
-      ][variant];
-
-      const svg = type === "robux" ? `
-        <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 200 200">
-          <defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#e1fff0"/><stop offset="1" stop-color="#7bdca7"/></linearGradient></defs>
-          <rect width="200" height="200" fill="url(#b)"/>
-          <circle cx="170" cy="28" r="38" fill="#fff" opacity=".25"/>
-          <rect x="30" y="133" width="34" height="62" rx="8" fill="#203128"/>
-          <rect x="136" y="133" width="34" height="62" rx="8" fill="#203128"/>
-          <rect x="54" y="124" width="92" height="72" rx="11" fill="#20b96c"/>
-          <rect x="51" y="30" width="98" height="98" rx="21" fill="#f8fcfa" stroke="#b8d2c2" stroke-width="3"/>
-          <rect x="73" y="64" width="11" height="15" rx="4" fill="#203027"/>
-          <rect x="116" y="64" width="11" height="15" rx="4" fill="#203027"/>
-          <path d="M77 96c15 13 31 13 46 0" fill="none" stroke="#203027" stroke-width="5" stroke-linecap="round"/>
-          <rect x="87" y="145" width="26" height="26" rx="3" transform="rotate(14 100 158)" fill="#fff"/>
-          <rect x="96" y="154" width="8" height="8" transform="rotate(14 100 158)" fill="#20b96c"/>
-        </svg>` : `
-        <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 200 200">
-          <defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="${pubgColors[0]}"/><stop offset="1" stop-color="${pubgColors[1]}"/></linearGradient></defs>
-          <rect width="200" height="200" fill="url(#b)"/>
-          <circle cx="25" cy="25" r="42" fill="#fff" opacity=".18"/>
-          <path d="M32 200c4-48 27-69 68-69s64 21 68 69" fill="#263127"/>
-          <path d="m75 137 25 30 25-30" fill="#f2c84c"/>
-          <path d="M48 85c0-46 21-66 52-66s52 20 52 66v31H48V85Z" fill="${pubgColors[2]}"/>
-          <path d="M57 80c0-36 16-52 43-52s43 16 43 52" fill="#6c766d"/>
-          <path d="M59 76h82v32c-10 23-25 31-41 31s-31-8-41-31V76Z" fill="#dfb183"/>
-          <path d="M55 68h90v29H55z"fill="#202923"/>
-          <path d="M61 74h78v12H61z" fill="#f0c548"/>
-          <path d="M75 82h50" stroke="#fff4ba" stroke-width="4" opacity=".75"/>
-          <path d="M47 91h16v30H50c-7 0-12-5-12-12V99c0-5 4-8 9-8ZM153 91h-16v30h13c7 0 12-5 12-12V99c0-5-4-8-9-8Z" fill="#313b33"/>
-          <rect x="77" y="172" width="46" height="7" rx="3" fill="#f2c84c"/>
-        </svg>`;
-
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    function setImage(image, url, fallback) {
-      image.onerror = () => {
-        image.onerror = null;
-        image.src = fallback;
-      };
-      image.src = url || fallback;
-    }
-
-    async function fetchRobloxIdentity(username) {
-      const key = username.toLowerCase();
-      if (identityCache.has(key)) return identityCache.get(key);
-
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-
-      try {
-        const response = await fetch("https://users.roproxy.com/v1/usernames/users", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            usernames: [username],
-            excludeBannedUsers: false
-          }),
-          signal: controller.signal
-        });
-
-        if (!response.ok) throw new Error("Profile service unavailable");
-        const data = await response.json();
-        const user = data?.data?.[0];
-
-        if (!user?.id) {
-          identityCache.set(key, null);
-          return null;
-        }
-
-        const identity = {
-          id: user.id,
-          username: user.name || username,
-          displayName: user.displayName || user.name || username,
-          avatar: "https://thumbnails.roproxy.com/v1/users/avatar-headshot" +
-            "?userIds=" + encodeURIComponent(user.id) +
-            "&size=150x150&format=Png&isCircular=false"
-        };
-
-        identityCache.set(key, identity);
-        return identity;
-      } finally {
-        clearTimeout(timeout);
-      }
-    }
-
-    function previewElements(form) {
-      const preview = $("[data-preview]", form.parentElement);
-      return {
-        preview,
-        image: $(".preview-avatar", preview),
-        name: $(".preview-name", preview),
-        meta: $(".preview-meta", preview),
-        state: $(".preview-state", preview),
-        official: $(".official-profile", preview)
-      };
-    }
-
-    function showPreviewLoading(form) {
-      const elements = previewElements(form);
-      const account = $("[data-primary]", form).value.trim().replace(/^@/, "");
-      const type = form.dataset.type;
-
-      elements.preview.hidden = false;
-      elements.preview.className = "account-preview loading";
-      elements.name.textContent = type === "robux" ? "@" + account : "ID " + account;
-      elements.meta.textContent = t("searching");
-      elements.state.textContent = "•••";
-      setImage(elements.image, null, fallbackAvatar(type, account));
-      elements.official.hidden = true;
-    }
-
-    function showIdentity(form, identity) {
-      const elements = previewElements(form);
-      const type = form.dataset.type;
-      const account = $("[data-primary]", form).value.trim().replace(/^@/, "");
-
-      elements.preview.hidden = false;
-      elements.preview.className = "account-preview";
-
-      if (type === "uc") {
-        const generated = {
-          id: account,
-          username: account,
-          displayName: "PUBG Mobile",
-          avatar: fallbackAvatar("uc", account)
-        };
-        form._identity = generated;
-        elements.name.textContent = "PUBG Mobile";
-        elements.meta.textContent = t("globalId") + " • " + account;
-        elements.state.textContent = "● " + t("idReady");
-        setImage(elements.image, generated.avatar, generated.avatar);
-        elements.official.hidden = true;
-        return;
-      }
-
-      form._identity = identity;
-
-      if (!identity) {
-        elements.preview.classList.add("not-found");
-        elements.name.textContent = "@" + account;
-        elements.meta.textContent = t("accountNotFound");
-        elements.state.textContent = "• " + t("accountNotFound");
-        setImage(elements.image, null, fallbackAvatar("robux", account));
-        elements.official.hidden = true;
-        return;
-      }
-
-      elements.name.textContent = identity.displayName + "  @" + identity.username;
-      elements.meta.textContent = "Roblox ID: " + identity.id;
-      elements.state.textContent = "● " + t("accountFound");
-      setImage(elements.image, identity.avatar, fallbackAvatar("robux", account));
-      elements.official.hidden = false;
-      elements.official.href = "https://www.roblox.com/users/" +
-        encodeURIComponent(identity.id) + "/profile";
-    }
-
-    function showOfflinePreview(form) {
-      const elements = previewElements(form);
-      const account = $("[data-primary]", form).value.trim().replace(/^@/, "");
-      const type = form.dataset.type;
-
-      elements.preview.hidden = false;
-      elements.preview.className = "account-preview offline";
-      elements.name.textContent = type === "robux" ? "@" + account : "ID " + account;
-      elements.meta.textContent = t("lookupOffline");
-      elements.state.textContent = "• " + t("offline");
-      setImage(elements.image, null, fallbackAvatar(type, account));
-      elements.official.hidden = true;
-    }
-
-    async function lookupAccount(form) {
-      const type = form.dataset.type;
-      const input = $("[data-primary]", form);
-      const account = input.value.trim().replace(/^@/, "");
-      const token = ++form._lookupToken;
-
-      form._identity = null;
-
-      if (type === "uc") {
-        if (/^\d{5,15}$/.test(account)) showIdentity(form, null);
-        return null;
-      }
-
-      if (!navigator.onLine) {
-        showOfflinePreview(form);
-        return null;
-      }
-
-      showPreviewLoading(form);
-
-      try {
-        const promise = fetchRobloxIdentity(account);
-        form._lookupPromise = promise;
-        const identity = await promise;
-
-        if (
-          token === form._lookupToken &&
-          input.value.trim().replace(/^@/, "").toLowerCase() === account.toLowerCase()
-        ) {
-          showIdentity(form, identity);
-        }
-        return identity;
-      } catch {
-        if (token === form._lookupToken) {
-          const elements = previewElements(form);
-          elements.preview.className = "account-preview offline";
-          elements.name.textContent = "@" + account;
-          elements.meta.textContent = t("lookupOffline");
-          elements.state.textContent = "• " + t("lookupOffline");
-          setImage(elements.image, null, fallbackAvatar("robux", account));
-        }
-        return null;
-      }
-    }
-
-    function scheduleLookup(form, immediate = false) {
-      clearTimeout(form._lookupTimer);
-      const type = form.dataset.type;
-      const account = $("[data-primary]", form).value.trim().replace(/^@/, "");
-      const valid = type === "robux"
-        ? /^[A-Za-z0-9_]{3,20}$/.test(account)
-        : /^\d{5,15}$/.test(account);
-
-      form._identity = null;
-      form._lookupToken = (form._lookupToken || 0) + 1;
-
-      if (!valid) {
-        $("[data-preview]", form.parentElement).hidden = true;
-        return;
-      }
-
-      form._lookupTimer = setTimeout(() => lookupAccount(form), immediate ? 80 : 550);
-    }
-
-    function openAvatar(identity, type) {
-      if (!identity) return;
-      currentAvatarIdentity = { identity, type };
-
-      const avatar = identity.avatar || fallbackAvatar(type, identity.username);
-      setImage($("#dialogAvatar"), avatar, fallbackAvatar(type, identity.username));
-      $("#dialogAvatarName").textContent = type === "robux"
-        ? identity.displayName || identity.username
-        : "PUBG Mobile";
-      $("#dialogAvatarMeta").textContent = type === "robux"
-        ? "@" + identity.username + " • ID " + identity.id
-        : t("globalId") + " • " + identity.username;
-
-      const official = $("#dialogOfficialProfile");
-      official.hidden = type !== "robux" || !identity.id;
-      if (type === "robux" && identity.id) {
-        official.href = "https://www.roblox.com/users/" +
-          encodeURIComponent(identity.id) + "/profile";
-      }
-
-      openDialog("avatarDialog");
-    }
-
-    /* ---------- Form olayları ---------- */
-    $$(".form-card").forEach(form => {
-      const type = form.dataset.type;
-      const primary = $("[data-primary]", form);
-      const amount = $(".amount-input", form);
-      const phone = $(".phone-input", form);
-      const note = $(".note-input", form);
-      const confirmInput = $(".confirm-input", form);
-
-      form._lookupToken = 0;
-      form._runId = 0;
-      form.dataset.processing = "false";
-
-      primary.addEventListener("input", () => {
-        if (type === "uc") {
-          primary.value = primary.value.replace(/\D/g, "").slice(0, 15);
-        } else {
-          primary.value = primary.value.replace(/^@/, "").replace(/\s/g, "");
-        }
-        setError(primary);
-        scheduleLookup(form);
-        saveDraft(form);
-      });
-
-      amount.addEventListener("input", () => {
-        amount.value = amount.value.replace(/\D/g, "").slice(0, 7);
-        setError(amount);
-        updateSummary(form);
-        syncPresetButtons(form);
-        saveDraft(form);
-      });
-
-      phone.addEventListener("input", () => {
-        phone.value = formatPhone(phone.value);
-        setError(phone);
-        saveDraft(form);
-      });
-
-      note.addEventListener("input", () => saveDraft(form));
-
-      confirmInput.addEventListener("change", () => {
-        $(".consent", form).classList.remove("has-error");
-        $(".confirm-error", form).textContent = "";
-      });
-
-      $$(".quick-amount", form).forEach(button => {
-        button.addEventListener("click", () => {
-          amount.value = button.dataset.amount;
-          setError(amount);
-          syncPresetButtons(form);
-          updateSummary(form);
-          saveDraft(form);
-        });
-      });
-
-      restoreDraft(form);
-    });
-
-    /* Panel butonları */
-    $$(".service-panel").forEach(panel => {
-      const form = $(".form-card", panel);
-      const type = form.dataset.type;
-
-      $(".copy-account", panel).addEventListener("click", async () => {
-        const identity = form._identity;
-        const account = identity?.username ||
-          $("[data-primary]", form).value.trim().replace(/^@/, "");
-        await copyText(type === "robux" ? "@" + account : account);
-        showToast(t("copied"));
-      });
-
-      $(".preview-avatar-open", panel).addEventListener("click", () => {
-        const account = $("[data-primary]", form).value.trim().replace(/^@/, "");
-        const identity = form._identity || {
-          username: account,
-          displayName: account,
-          avatar: fallbackAvatar(type, account)
-        };
-        openAvatar(identity, type);
-      });
-
-      $(".result-avatar-button", panel).addEventListener("click", () => {
-        const result = $(".result-card", panel);
-        if (result._transaction) {
-          openAvatar(result._transaction.identity, type);
-        }
-      });
-
-      $(".cancel-process", panel).addEventListener("click", () => {
-        if (form.dataset.processing !== "true") return;
-        form._runId++;
-        finishFormState(form);
-        $("#" + type + "Status").hidden = true;
-        showToast(t("cancelled"));
-      });
-
-      $(".copy-reference", panel).addEventListener("click", async () => {
-        await copyText($(".reference", panel).textContent);
-        showToast(t("refCopied"));
-      });
-
-      $(".download-receipt", panel).addEventListener("click", () => {
-        const transaction = $(".result-card", panel)._transaction;
-        if (transaction) downloadReceipt(transaction);
-      });
-
-      $(".print-receipt", panel).addEventListener("click", () => {
-        const transaction = $(".result-card", panel)._transaction;
-        if (transaction) printReceipt(transaction);
-      });
-
-      $(".share-transaction", panel).addEventListener("click", () => {
-        const transaction = $(".result-card", panel)._transaction;
-        if (transaction) shareTransaction(transaction);
-      });
-
-      $(".reset-button", panel).addEventListener("click", () => {
-        form.reset();
-        $$(".field input", form).forEach(input => setError(input));
-        $(".consent", form).classList.remove("has-error");
-        $(".confirm-error", form).textContent = "";
-        $(".result-card", panel).hidden = true;
-        $("[data-preview]", panel).hidden = true;
-        form._identity = null;
-        form._lookupToken++;
-        syncPresetButtons(form);
-        updateSummary(form);
-        saveDraft(form);
-
-        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        setTimeout(() => primaryFocus(form), 300);
-      });
-    });
-
-    function primaryFocus(form) {
-      $("[data-primary]", form).focus({ preventScroll: true });
-    }
-
-    function setFormDisabled(form, disabled) {
-      $$("input", form).forEach(input => {
-        if (input.type === "checkbox") input.disabled = disabled;
-        else input.readOnly = disabled;
-      });
-      $$(".quick-amount, .submit", form).forEach(button => {
-        button.disabled = disabled;
-      });
-    }
-
-    function finishFormState(form) {
-      const type = form.dataset.type;
-      form.dataset.processing = "false";
-      setFormDisabled(form, false);
-      $(".button-text", form).textContent = t(type === "robux" ? "sendRobux" : "sendUC");
-    }
-
-    /* ---------- Gönderim ---------- */
-    function createReference(type) {
-      let number;
-      try {
-        const values = new Uint32Array(1);
-        crypto.getRandomValues(values);
-        number = values[0];
-      } catch {
-        number = Math.floor(Math.random() * 0xffffffff);
-      }
-      const code = number.toString(36).toUpperCase().padStart(7, "0").slice(0, 7);
-      return "NX-" + (type === "robux" ? "RB" : "UC") + "-" + code;
-    }
-
-    function processMessages(type, amount) {
-      const unit = type === "robux" ? "Robux" : "UC";
-      const value = formatter.format(amount) + " " + unit;
-
-      return settings.lang === "tr" ? [
-        ["Güvenli oturum", "Şifrelenmiş aktarım oturumu oluşturuluyor.", 12],
-        ["Hesap eşleştirme", "Hesap bilgileri ve gönderim detayları kontrol ediliyor.", 34],
-        ["Bakiye hazırlama", value + " gönderim için hazırlanıyor.", 58],
-        ["Aktarım sırası", "Bakiye aktarımı teslimat sırasına ekleniyor.", 82],
-        ["İşlem onayı", "Aktarım tamamlanıyor ve işlem kaydı oluşturuluyor.", 100]
-      ] : [
-        ["Secure session", "Creating an encrypted transfer session.", 12],
-        ["Account matching", "Checking account and transfer details.", 34],
-        ["Balance preparation", value + " is being prepared for transfer.", 58],
-        ["Delivery queue", "Adding the balance transfer to the delivery queue.", 82],
-        ["Transfer approval", "Completing the transfer and creating its record.", 100]
-      ];
-    }
-
-    function setProcess(status, index, data) {
-      $(".status-text", status).textContent = data[1];
-      $(".progress-stage", status).textContent = data[0];
-      $(".progress-value", status).textContent = data[2] + "%";
-      $(".progress-fill", status).style.width = data[2] + "%";
-
-      $$(".process-step", status).forEach((step, stepIndex) => {
-        step.classList.toggle("active", stepIndex === index);
-        step.classList.toggle("done", stepIndex < index);
-      });
-    }
-
-    $$(".form-card").forEach(form => {
-      form.addEventListener("submit", async event => {
-        event.preventDefault();
-        if (form.dataset.processing === "true") return;
-
-        if (!navigator.onLine) {
-          showToast(t("noConnection"));
-          return;
-        }
-
-        const type = form.dataset.type;
-        const primary = $("[data-primary]", form);
-        const amountInput = $(".amount-input", form);
-        const phone = $(".phone-input", form);
-        const confirmInput = $(".confirm-input", form);
-
-        const account = primary.value.trim().replace(/^@/, "");
-        const amount = Number(amountInput.value);
-        const digits = phoneDigits(phone.value);
-        let valid = true;
-
-        if (type === "robux" && !/^[A-Za-z0-9_]{3,20}$/.test(account)) {
-          setError(primary, t("invalidUsername"));
-          valid = false;
-        }
-
-        if (type === "uc" && !/^\d{5,15}$/.test(account)) {
-          setError(primary, t("invalidId"));
-          valid = false;
-        }
-
-        if (!Number.isInteger(amount) || amount < 1 || amount > 1000000) {
-          setError(amountInput, t("invalidAmount"));
-          valid = false;
-        }
-
-        if (digits.length !== 10 || !digits.startsWith("5")) {
-          setError(phone, t("invalidPhone"));
-          valid = false;
-        }
-
-        if (!confirmInput.checked) {
-          $(".consent", form).classList.add("has-error");
-          $(".confirm-error", form).textContent = t("confirmError");
-          valid = false;
-        }
-
-        if (!valid) {
-          $(".has-error input", form)?.focus();
-          return;
-        }
-
-        const status = $("#" + type + "Status");
-        const result = $("#" + type + "Result");
-        const runId = ++form._runId;
-
-        form.dataset.processing = "true";
-        setFormDisabled(form, true);
-        result.hidden = true;
-        status.hidden = false;
-        $(".button-text", form).textContent = t("sending");
-
-        const identityPromise = type === "robux"
-          ? (form._identity
-              ? Promise.resolve(form._identity)
-              : fetchRobloxIdentity(account).catch(() => null))
-          : Promise.resolve({
-              id: account,
-              username: account,
-              displayName: "PUBG Mobile",
-              avatar: fallbackAvatar("uc", account)
-            });
-
-        const stages = processMessages(type, amount);
-
-        for (let index = 0; index < stages.length; index++) {
-          if (runId !== form._runId) return;
-          setProcess(status, index, stages[index]);
-          await wait(index === stages.length - 1 ? 650 : 800);
-        }
-
-        if (runId !== form._runId) return;
-
-        const resolvedIdentity = await identityPromise;
-        if (runId !== form._runId) return;
-
-        const identity = resolvedIdentity || {
-          username: account,
-          displayName: account,
-          avatar: fallbackAvatar(type, account)
-        };
-
-        if (!identity.avatar) identity.avatar = fallbackAvatar(type, account);
-
-        const now = new Date();
-        const transaction = {
-          ref: createReference(type),
-          type,
-          account: identity.username || account,
-          displayName: identity.displayName || identity.username || account,
-          identity,
-          amount,
-          unit: type === "robux" ? "Robux" : "UC",
-          phone: maskPhone(phone.value),
-          note: $(".note-input", form).value.trim(),
-          date: now.toISOString(),
-          endAt: now.getTime() + 10 * 60 * 1000,
-          status: "sent"
-        };
-
-        transactions = [
-          transaction,
-          ...transactions.filter(item => item.ref !== transaction.ref)
-        ].slice(0, 30);
-
-        saveHistory();
-        renderHistory();
-        showResult(form, transaction);
-        addActivity(transaction.type, transaction.account, transaction.amount, true);
-        createConfetti(result);
-        playSuccessSound();
-        navigator.vibrate?.([40, 35, 65]);
-        showToast(t("successToast"));
-
-        status.hidden = true;
-        result.hidden = false;
-        finishFormState(form);
-        saveDraft(form);
-
-        setTimeout(() => {
-          result.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 100);
-      });
-    });
-
-    function showResult(form, transaction) {
-      const type = transaction.type;
-      const result = $("#" + type + "Result");
-      const avatar = $("#" + type + "Avatar");
-      const displayAmount = formatter.format(transaction.amount) + " " + transaction.unit;
-
-      result._transaction = transaction;
-      setImage(avatar, transaction.identity.avatar, fallbackAvatar(type, transaction.account));
-      $(".result-amount", result).textContent = displayAmount;
-      $(".result-account", result).textContent =
-        type === "robux" ? "@" + transaction.account : transaction.account;
-      $(".result-phone", result).textContent = transaction.phone;
-      $(".reference", result).textContent = transaction.ref;
-      $(".transaction-date", result).textContent = formatDate(transaction.date);
-      $(".countdown", result).dataset.endAt = transaction.endAt;
-      updateCountdowns();
-    }
-
-    /* ---------- Sayaç ---------- */
-    function updateCountdowns() {
-      $$(".countdown").forEach(counter => {
-        const endAt = Number(counter.dataset.endAt);
-        if (!endAt) return;
-
-        const remaining = Math.max(0, endAt - Date.now());
-        const totalSeconds = Math.ceil(remaining / 1000);
-        const minutes = Math.floor(totalSeconds / 60);
-        const seconds = totalSeconds % 60;
-
-        counter.textContent = remaining > 0
-          ? String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0")
-          : t("completedWindow");
-
-        if (remaining === 0) {
-          const next = counter.nextElementSibling;
-          if (next) next.hidden = true;
-        }
-      });
-    }
-    setInterval(updateCountdowns, 1000);
-
-    /* ---------- Konfeti, ses ve bildirim ---------- */
-    function createConfetti(result) {
-      const container = $(".particles", result);
-      const colors = ["#16a65c", "#f1c453", "#ffffff", "#62d99a", "#192b20"];
-      container.innerHTML = "";
-
-      for (let index = 0; index < 26; index++) {
-        const particle = document.createElement("span");
-        particle.className = "particle";
-        particle.style.left = (20 + Math.random() * 60) + "%";
-        particle.style.setProperty("--x", (Math.random() * 310 - 155) + "px");
-        particle.style.setProperty("--y", (Math.random() * 170 + 60) + "px");
-        particle.style.setProperty("--rotation", (Math.random() * 720 - 360) + "deg");
-        particle.style.setProperty("--delay", (Math.random() * .2) + "s");
-        particle.style.setProperty("--particle-color", colors[index % colors.length]);
-        container.appendChild(particle);
-      }
-
-      setTimeout(() => container.innerHTML = "", 2000);
-    }
-
-    function playSuccessSound() {
-      if (!settings.sound) return;
-
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        const context = new AudioContext();
-
-        [523.25, 659.25, 783.99].forEach((frequency, index) => {
-          const oscillator = context.createOscillator();
-          const gain = context.createGain();
-          const start = context.currentTime + index * .09;
-
-          oscillator.type = "sine";
-          oscillator.frequency.value = frequency;
-          gain.gain.setValueAtTime(0, start);
-          gain.gain.linearRampToValueAtTime(.07, start + .02);
-          gain.gain.exponentialRampToValueAtTime(.001, start + .18);
-
-          oscillator.connect(gain);
-          gain.connect(context.destination);
-          oscillator.start(start);
-          oscillator.stop(start + .2);
-        });
-
-        setTimeout(() => context.close(), 700);
-      } catch {}
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
     }
 
     function showToast(message) {
@@ -3668,398 +1358,15 @@
       clearTimeout(toastTimer);
       toast.textContent = message;
       toast.hidden = false;
-      toastTimer = setTimeout(() => toast.hidden = true, 2500);
+      toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2800);
     }
 
-    /* ---------- Geçmiş ---------- */
-    function saveHistory() {
-      if (!settings.privacy) {
-        const serializable = transactions.map(item => ({
-          ...item,
-          identity: {
-            id: item.identity?.id || item.id || item.account,
-            username: item.identity?.username || item.account,
-            displayName: item.identity?.displayName || item.account,
-            avatar: item.identity?.avatar?.startsWith("data:")
-              ? ""
-              : item.identity?.avatar || ""
-          }
-        }));
-        safeSet("nexadrop_history_v3", serializable);
-      }
-    }
-
-    function maskAccount(type, account) {
-      account = String(account || "");
-      if (type === "robux") {
-        return "@" + account.slice(0, Math.min(3, account.length)) +
-          "••••" + account.slice(-1);
-      }
-      return "ID " + account.slice(0, 2) + "•••••" + account.slice(-3);
-    }
-
-    function relativeTime(dateValue) {
-      const difference = Date.now() - new Date(dateValue).getTime();
-      const minutes = Math.max(0, Math.floor(difference / 60000));
-
-      if (minutes < 1) return t("justNow");
-
-      if (settings.lang === "tr") {
-        if (minutes < 60) return minutes + " dk önce";
-        const hours = Math.floor(minutes / 60);
-        if (hours < 24) return hours + " saat önce";
-        return Math.floor(hours / 24) + " gün önce";
-      }
-
-      if (minutes < 60) return minutes + " min ago";
-      const hours = Math.floor(minutes / 60);
-      if (hours < 24) return hours + " h ago";
-      return Math.floor(hours / 24) + " d ago";
-    }
-
-    function formatDate(dateValue) {
-      return new Intl.DateTimeFormat(settings.lang === "tr" ? "tr-TR" : "en-GB", {
-        day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit"
-      }).format(new Date(dateValue));
-    }
-
-    function renderHistory() {
-      const list = $("#historyList");
-      if (!list) return;
-
-      const query = $("#historySearch").value.trim().toLowerCase();
-      const filtered = transactions.filter(transaction => {
-        const typeMatch = historyFilter === "all" || transaction.type === historyFilter;
-        const text = (transaction.account + " " + transaction.ref).toLowerCase();
-        return typeMatch && text.includes(query);
-      });
-
-      $("#historyCount").textContent = transactions.length + " / 30";
-      list.innerHTML = "";
-
-      if (!filtered.length) {
-        list.innerHTML = `<div class="empty-state">${
-          escapeHTML(transactions.length ? t("noSearch") : t("noHistory"))
-        }</div>`;
-        return;
-      }
-
-      filtered.forEach(transaction => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "history-row";
-        button.dataset.ref = transaction.ref;
-        button.innerHTML = `
-          <span class="row-icon ${transaction.type === "uc" ? "uc" : ""}">
-            ${transaction.type === "robux" ? "R$" : "UC"}
-          </span>
-          <span class="row-info">
-            <strong>${escapeHTML(maskAccount(transaction.type, transaction.account))}</strong>
-            <span>${escapeHTML(transaction.ref)} • ${escapeHTML(relativeTime(transaction.date))}</span>
-          </span>
-          <span class="row-value">
-            <strong>${formatter.format(transaction.amount)} ${transaction.unit}</strong>
-            <span>${escapeHTML(t("sent"))} →</span>
-          </span>`;
-        button.addEventListener("click", () => openTransaction(transaction));
-        list.appendChild(button);
-      });
-    }
-
-    function normalizedTransaction(transaction) {
-      const identity = transaction.identity || {
-        id: transaction.account,
-        username: transaction.account,
-        displayName: transaction.displayName || transaction.account,
-        avatar: ""
-      };
-      if (!identity.avatar) {
-        identity.avatar = fallbackAvatar(transaction.type, transaction.account);
-      }
-      return { ...transaction, identity };
-    }
-
-    function openTransaction(transaction) {
-      currentDialogTransaction = normalizedTransaction(transaction);
-      const tx = currentDialogTransaction;
-      const details = $("#transactionDetails");
-
-      const rows = [
-        [t("reference"), tx.ref],
-        [t("account"), tx.type === "robux" ? "@" + tx.account : tx.account],
-        [t("sentBalance"), formatter.format(tx.amount) + " " + tx.unit],
-        [t("phoneMasked"), tx.phone],
-        [t("date"), formatDate(tx.date)],
-        [t("status"), t("sent")]
-      ];
-
-      if (tx.note) rows.push([settings.lang === "tr" ? "Not" : "Note", tx.note]);
-
-      details.innerHTML = rows.map(([label, value]) => `
-        <div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>
-      `).join("");
-
-      openDialog("transactionDialog");
-    }
-
-    $("#historySearch").addEventListener("input", renderHistory);
-
-    $$(".history-filter").forEach(button => {
-      button.addEventListener("click", () => {
-        historyFilter = button.dataset.filter;
-        $$(".history-filter").forEach(item => {
-          item.classList.toggle("active", item === button);
-        });
-        renderHistory();
-      });
-    });
-
-    $("#clearHistory").addEventListener("click", () => {
-      if (!transactions.length) return;
-      if (!window.confirm(t("confirmClear"))) return;
-      transactions = [];
-      saveHistory();
-      renderHistory();
-      showToast(t("historyCleared"));
-    });
-
-    $("#exportHistory").addEventListener("click", () => {
-      const blob = new Blob(
-        ["\uFEFF" + JSON.stringify(transactions, null, 2)],
-        { type: "application/json;charset=utf-8" }
-      );
-      downloadBlob(blob, "nexadrop-gecmis.json");
-      showToast(t("receiptDownloaded"));
-    });
-
-    $("#detailReceipt").addEventListener("click", () => {
-      if (currentDialogTransaction) downloadReceipt(currentDialogTransaction);
-    });
-
-    $("#detailShare").addEventListener("click", () => {
-      if (currentDialogTransaction) shareTransaction(currentDialogTransaction);
-    });
-
-    /* ---------- Genel canlı hareketler ---------- */
-    const sampleAccounts = ["emra34", "melix", "zynp02", "kaan77", "ardax", "eylul9"];
-    let activitySeed = 0;
-
-    function activityRow(type, account, amount, local = false) {
-      const unit = type === "robux" ? "Robux" : "UC";
-      const row = document.createElement("div");
-      row.className = "activity-row";
-      row.innerHTML = `
-        <span class="row-icon ${type === "uc" ? "uc" : ""}">${type === "robux" ? "R$" : "UC"}</span>
-        <span class="row-info">
-          <strong>${escapeHTML(maskAccount(type, account))}</strong>
-          <span>${type === "robux" ? "Roblox" : "PUBG Mobile"} • ${escapeHTML(t("justNow"))}</span>
-        </span>
-        <span class="row-value">
-          <strong>${formatter.format(amount)} ${unit}</strong>
-          <span>${escapeHTML(t("sent"))}</span>
-        </span>`;
-      if (local) row.style.background = "rgba(59,221,139,.035)";
-      return row;
-    }
-
-    function addActivity(type, account, amount, local = false) {
-      const list = $("#activityList");
-      list.prepend(activityRow(type, account, amount, local));
-      while (list.children.length > 4) list.lastElementChild.remove();
-    }
-
-    function createActivity() {
-      const type = Math.random() > .48 ? "robux" : "uc";
-      let account;
-
-      if (type === "robux") {
-        account = sampleAccounts[activitySeed++ % sampleAccounts.length];
-      } else {
-        account = "51" + String(10000000 + Math.floor(Math.random() * 89999999));
-      }
-
-      const robuxAmounts = [80, 400, 800, 1700];
-      const ucAmounts = [60, 325, 660, 1800];
-      const amounts = type === "robux" ? robuxAmounts : ucAmounts;
-      addActivity(type, account, amounts[Math.floor(Math.random() * amounts.length)]);
-    }
-
-    createActivity();
-    createActivity();
-    createActivity();
-    setInterval(() => {
-      if (!document.hidden) createActivity();
-    }, 11000);
-
-    /* ---------- Dekont, yazdırma ve paylaşma ---------- */
-    function receiptText(tx) {
-      return [
-        "NEXADROP - " + (settings.lang === "tr" ? "GÖNDERİM DEKONTU" : "TRANSFER RECEIPT"),
-        "--------------------------------",
-        (settings.lang === "tr" ? "Hizmet" : "Service") + ": " +
-          (tx.type === "robux" ? "Roblox Robux" : "PUBG Mobile UC"),
-        t("account") + ": " + (tx.type === "robux" ? "@" : "") + tx.account,
-        t("sentBalance") + ": " + formatter.format(tx.amount) + " " + tx.unit,
-        t("phoneMasked") + ": " + tx.phone,
-        t("reference") + ": " + tx.ref,
-        t("date") + ": " + formatDate(tx.date),
-        t("status") + ": " + t("sent"),
-        t("eta") + ": " + t("max10"),
-        tx.note ? (settings.lang === "tr" ? "Not" : "Note") + ": " + tx.note : "",
-        "--------------------------------",
-        "NexaDrop"
-      ].filter(Boolean).join("\n");
-    }
-
-    function downloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function downloadReceipt(tx) {
-      const blob = new Blob(["\uFEFF" + receiptText(tx)], {
-        type: "text/plain;charset=utf-8"
-      });
-      downloadBlob(blob, tx.ref + "-dekont.txt");
-      showToast(t("downloaded"));
-    }
-
-    function printReceipt(tx) {
-      const printWindow = window.open("", "_blank", "width=650,height=760");
-      if (!printWindow) {
-        showToast(t("cannotPrint"));
-        return;
-      }
-
-      printWindow.document.write(`
-        <!DOCTYPE html>
-        <html lang="${settings.lang}">
-        <head>
-          <meta charset="UTF-8">
-          <title>${escapeHTML(tx.ref)}</title>
-          <style>
-            body{font-family:Arial,sans-serif;color:#183323;padding:35px;max-width:600px;margin:auto}
-            .head{display:flex;justify-content:space-between;border-bottom:3px solid #24ad65;padding-bottom:20px}
-            h1{margin:0;font-size:25px}.success{color:#159454;font-weight:bold}
-            .amount{font-size:32px;font-weight:bold;color:#159454;margin:30px 0}
-            table{width:100%;border-collapse:collapse}td{padding:13px 5px;border-bottom:1px solid #dde8e0;font-size:13px}
-            td:last-child{text-align:right;font-weight:bold}.note{margin-top:25px;color:#65776b;font-size:11px;line-height:1.6}
-            @media print{body{padding:0}}
-          </style>
-        </head>
-        <body>
-          <div class="head"><h1>NexaDrop</h1><span class="success">✓ ${escapeHTML(t("sent"))}</span></div>
-          <div class="amount">${formatter.format(tx.amount)} ${escapeHTML(tx.unit)}</div>
-          <table>
-            <tr><td>${escapeHTML(t("account"))}</td><td>${escapeHTML((tx.type === "robux" ? "@" : "") + tx.account)}</td></tr>
-            <tr><td>${escapeHTML(t("reference"))}</td><td>${escapeHTML(tx.ref)}</td></tr>
-            <tr><td>${escapeHTML(t("date"))}</td><td>${escapeHTML(formatDate(tx.date))}</td></tr>
-            <tr><td>${escapeHTML(t("phoneMasked"))}</td><td>${escapeHTML(tx.phone)}</td></tr>
-            <tr><td>${escapeHTML(t("eta"))}</td><td>${escapeHTML(t("max10"))}</td></tr>
-          </table>
-          <p class="note">${escapeHTML(t("footerText"))}</p>
-          <script>window.onload=()=>{window.print();};<\/script>
-        </body>
-        </html>`);
-      printWindow.document.close();
-    }
-
-    async function shareTransaction(tx) {
-      const text = "NexaDrop • " + formatter.format(tx.amount) + " " + tx.unit +
-        " • " + tx.ref;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "NexaDrop", text });
-          return;
-        } catch (error) {
-          if (error.name === "AbortError") return;
-        }
-      }
-
-      await copyText(text);
-      showToast(t("copied"));
-    }
-
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        textarea.remove();
-      }
-    }
-
-    /* ---------- Yardım ve SSS ---------- */
-    function renderHelp() {
-      const content = settings.lang === "tr" ? [
-        ["Hesabını yaz", "Roblox kullanıcı adını yazdığında profil kartı ve avatar otomatik aranır. PUBG Mobile için sayısal oyuncu ID’ni gir."],
-        ["Miktarı belirle", "Hazır paketlerden birini seç veya kutuya özel bir miktar yaz."],
-        ["Bilgileri doğrula", "Telefon numaranı gir, hesap bilgilerini kontrol et ve onay kutusunu işaretle."],
-        ["Aktarımı takip et", "İşlem aşamalarını takip et. Tamamlanınca dekont indirebilir veya işlemi paylaşabilirsin."]
-      ] : [
-        ["Enter your account", "Your Roblox profile and avatar are found automatically as you type. For PUBG Mobile, enter your numeric player ID."],
-        ["Choose an amount", "Select a package or enter a custom amount."],
-        ["Verify the details", "Enter your phone number, check the details and confirm."],
-        ["Track the transfer", "Follow every stage, then download or share your receipt."]
-      ];
-
-      $("#helpContent").innerHTML = content.map((item, index) => `
-        <div class="help-item">
-          <span class="help-number">0${index + 1}</span>
-          <div><strong>${escapeHTML(item[0])}</strong><p>${escapeHTML(item[1])}</p></div>
-        </div>`).join("") + `
-        <div class="dialog-note">${escapeHTML(t("securityNote"))}</div>`;
-    }
-
-    function renderFAQ() {
-      const faq = settings.lang === "tr" ? [
-        ["Roblox avatarı neden görünmüyor?", "İnternet bağlantını ve kullanıcı adını kontrol et. Profil herkese açık değilse veya servis kısa süreli yanıt vermiyorsa varsayılan avatar gösterilir."],
-        ["Hesap şifremi girmem gerekiyor mu?", "Hayır. Gönderim formu yalnızca kullanıcı adı veya oyuncu ID’si, miktar ve telefon numarası ister."],
-        ["Teslimat ne kadar sürer?", "Gösterilen tahmini teslimat penceresi en fazla 10 dakikadır. Başarı ekranındaki sayaçtan süreyi takip edebilirsin."],
-        ["Geçmişim nereye kaydediliyor?", "Kayıtlar yalnızca kullandığın tarayıcıda tutulur. Gizlilik modunu açarak yeni kayıtların cihazda saklanmasını kapatabilirsin."]
-      ] : [
-        ["Why is my Roblox avatar not visible?", "Check your connection and username. A fallback avatar is shown if the public profile service is temporarily unavailable."],
-        ["Do I need to enter my password?", "No. The form only asks for your username or player ID, amount and phone number."],
-        ["How long does delivery take?", "The estimated delivery window is up to 10 minutes. You can follow the countdown on the success screen."],
-        ["Where is my history stored?", "Records are kept only in your browser. Enable privacy mode to stop storing new records on this device."]
-      ];
-
-      $("#faqList").innerHTML = faq.map((item, index) => `
-        <details class="faq-item" ${index === 0 ? "open" : ""}>
-          <summary>${escapeHTML(item[0])}</summary>
-          <p>${escapeHTML(item[1])}</p>
-        </details>`).join("");
-    }
-
-    /* ---------- Dialog işlemleri ---------- */
     function openDialog(id) {
       const dialog = $("#" + id);
-      if (typeof dialog.showModal === "function") {
-        if (!dialog.open) dialog.showModal();
-      } else {
-        dialog.setAttribute("open", "");
-      }
+      if (!dialog.open) dialog.showModal();
     }
-
-    $$("dialog").forEach(dialog => {
-      dialog.addEventListener("click", event => {
-        if (event.target === dialog) dialog.close();
-      });
-    });
 
     $$("[data-close]").forEach(button => {
       button.addEventListener("click", () => {
@@ -4067,175 +1374,1149 @@
       });
     });
 
-    $("#helpButton").addEventListener("click", () => openDialog("helpDialog"));
-    $("#settingsButton").addEventListener("click", () => openDialog("settingsDialog"));
-
-    $("#dialogCopyAccount").addEventListener("click", async () => {
-      if (!currentAvatarIdentity) return;
-      const { identity, type } = currentAvatarIdentity;
-      await copyText(type === "robux" ? "@" + identity.username : identity.username);
-      showToast(t("copied"));
+    $$("dialog").forEach(dialog => {
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      });
     });
 
-    /* ---------- Site paylaşımı ve QR ---------- */
-    function openSiteShare() {
-      const url = location.href.split("#")[0];
-      $("#shareUrl").textContent = url;
-      $("#qrImage").src = "https://api.qrserver.com/v1/create-qr-code/" +
-        "?size=320x320&margin=12&data=" + encodeURIComponent(url);
-      openDialog("shareDialog");
+    /* ---------- Giriş sistemi ---------- */
+
+    function openAccessScreen(mode = "normal") {
+      $("#accessScreen").hidden = false;
+      document.body.classList.add("access-open");
+      $("#mainPage").inert = true;
+
+      $("#normalAccessForm").hidden = mode !== "normal";
+      $("#adminAccessForm").hidden = mode !== "admin";
+
+      $("#normalAccessError").textContent = "";
+      $("#adminAccessError").textContent = "";
+
+      setTimeout(() => {
+        const input = mode === "admin"
+          ? $("#adminEmail")
+          : $("#normalUserName");
+        input.focus();
+      }, 100);
     }
 
-    $("#shareSiteButton").addEventListener("click", openSiteShare);
+    function closeAccessScreen() {
+      $("#accessScreen").hidden = true;
+      document.body.classList.remove("access-open");
+      $("#mainPage").inert = false;
+    }
 
-    $("#copySiteLink").addEventListener("click", async () => {
-      await copyText(location.href.split("#")[0]);
-      showToast(t("linkCopied"));
+    function setSession(session) {
+      currentSession = session;
+      safeSet(SESSION_KEY, session);
+      applySessionUI();
+      closeAccessScreen();
+    }
+
+    function applySessionUI() {
+      const admin = currentSession?.role === "admin";
+
+      $("#accountMenuButton").hidden = !currentSession;
+      $("#adminPanelButton").hidden = !admin;
+
+      if (currentSession) {
+        $("#accountMenuButton").textContent = admin
+          ? "A"
+          : currentSession.name.charAt(0).toLocaleUpperCase("tr-TR");
+      }
+
+      updateAdminBadge();
+      renderAdminRequests();
+    }
+
+    $("#normalAccessForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = $("#normalUserName").value
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (name.length < 2 || name.length > 30) {
+        $("#normalAccessError").textContent =
+          "2–30 karakter arasında geçerli bir ad yaz.";
+        return;
+      }
+
+      setSession({
+        role: "user",
+        name
+      });
+
+      showToast("Hoş geldin, " + name + "!");
     });
 
-    $("#nativeShareSite").addEventListener("click", async () => {
-      const data = {
-        title: "NexaDrop",
-        text: settings.lang === "tr" ? "NexaDrop dijital bakiye merkezi" : "NexaDrop digital balance center",
-        url: location.href.split("#")[0]
+    $("#adminAccessForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const email = $("#adminEmail").value.trim().toLowerCase();
+      const password = $("#adminPassword").value;
+
+      if (
+        email !== ADMIN_EMAIL.toLowerCase() ||
+        password !== ADMIN_PASSWORD
+      ) {
+        $("#adminAccessError").textContent =
+          "E-posta veya admin şifresi hatalı.";
+        return;
+      }
+
+      $("#adminPassword").value = "";
+
+      setSession({
+        role: "admin",
+        name: "Admin"
+      });
+
+      showToast("Admin girişi başarılı.");
+    });
+
+    $("#showAdminAccess").addEventListener("click", () => {
+      openAccessScreen("admin");
+    });
+
+    $("#showNormalAccess").addEventListener("click", () => {
+      openAccessScreen("normal");
+    });
+
+    $("#accountMenuButton").addEventListener("click", () => {
+      if (!currentSession) return;
+
+      const admin = currentSession.role === "admin";
+
+      $("#sessionName").textContent = currentSession.name;
+      $("#sessionRole").textContent = admin
+        ? "Yönetici hesabı"
+        : "Normal kullanıcı";
+
+      $("#menuAdminPanel").hidden = !admin;
+      $("#menuAdminLogin").hidden = admin;
+
+      openDialog("accountDialog");
+    });
+
+    $("#menuAdminPanel").addEventListener("click", () => {
+      $("#accountDialog").close();
+      openAdminPanel();
+    });
+
+    $("#menuAdminLogin").addEventListener("click", () => {
+      $("#accountDialog").close();
+      openAccessScreen("admin");
+    });
+
+    $("#logoutButton").addEventListener("click", () => {
+      $("#accountDialog").close();
+      currentSession = null;
+
+      try {
+        localStorage.removeItem(SESSION_KEY);
+      } catch {}
+
+      applySessionUI();
+      openAccessScreen("normal");
+    });
+
+    /* ---------- Form panelleri ---------- */
+
+    function panelHTML(type) {
+      const robux = type === "robux";
+      const presets = robux ? [80,400,800,1700] : [60,325,660,1800];
+
+      return `
+        <header class="hero">
+          <span class="verified-label">✓ DOĞRULANMIŞ ALTYAPI</span>
+
+          <div class="hero-main">
+            <div class="service-logo">
+              ${robux ? "◇" : '<span class="pubg-logo">PUBG</span>'}
+            </div>
+            <div>
+              <h1>${robux ? "Robux Gönder" : "PUBG UC Gönder"}</h1>
+              <p>${robux
+                ? "Roblox hesabına dijital bakiye aktar"
+                : "PUBG Mobile hesabına UC bakiyesi aktar"}</p>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>1–10 dk</strong>
+              <span>Teslimat</span>
+            </div>
+            <div class="metric">
+              <strong>7/24</strong>
+              <span>Otomatik işlem</span>
+            </div>
+            <div class="metric">
+              <strong>${robux ? "Şifresiz" : "ID ile"}</strong>
+              <span>Güvenli aktarım</span>
+            </div>
+          </div>
+        </header>
+
+        <form class="form-card" data-type="${type}" novalidate>
+          <div class="form-heading">
+            <h2>Gönderim detayları</h2>
+            <p>Hesap ve bakiye bilgilerini eksiksiz gir.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label>${robux ? "Roblox kullanıcı adı" : "PUBG Mobile oyuncu ID"}</label>
+              <span class="field-hint">
+                ${robux ? "Profil otomatik aranır" : "Sayısal oyuncu ID"}
+              </span>
+            </div>
+            <input class="primary-input" type="text"
+                   placeholder="${robux ? "Kullanıcı adını yaz" : "Örn. 5123456789"}"
+                   maxlength="${robux ? "20" : "15"}"
+                   autocomplete="off"
+                   autocapitalize="none"
+                   spellcheck="false">
+            <span class="error"></span>
+          </div>
+
+          <div class="account-preview" hidden>
+            <img class="preview-avatar" alt="Hesap avatarı">
+            <div>
+              <strong class="preview-name"></strong>
+              <span class="preview-meta"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label>${robux ? "Kaç Robux göndermek istiyorsun?" : "Kaç UC göndermek istiyorsun?"}</label>
+              <span class="field-hint">Miktarı seç veya yaz</span>
+            </div>
+            <input class="amount-input" type="text"
+                   placeholder="0" inputmode="numeric" maxlength="7">
+            <div class="quick-amounts">
+              ${presets.map(value => `
+                <button class="quick-amount" type="button"
+                        data-amount="${value}">
+                  ${formatter.format(value)} ${robux ? "R$" : "UC"}
+                </button>
+              `).join("")}
+            </div>
+            <span class="error"></span>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label>Telefon numarası</label>
+              <span class="field-hint">WhatsApp iletişimi için</span>
+            </div>
+            <input class="phone-input" type="tel"
+                   placeholder="05xx xxx xx xx"
+                   inputmode="tel"
+                   autocomplete="tel"
+                   maxlength="14">
+            <span class="error"></span>
+          </div>
+
+          <input class="note-input" type="text" maxlength="50"
+                 placeholder="İsteğe bağlı işlem notu">
+
+          <label class="consent">
+            <input class="confirm-input" type="checkbox">
+            <span>Hesap bilgilerini ve gönderim miktarını kontrol ettim.</span>
+          </label>
+          <span class="error confirm-error"></span>
+
+          <div class="order-summary">
+            <div class="summary-row">
+              <span>Gönderim miktarı</span>
+              <strong class="summary-amount">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>İşlem ücreti</span>
+              <strong style="color:var(--green)">₺0,00</strong>
+            </div>
+            <div class="summary-row">
+              <span>Tahmini teslimat</span>
+              <strong>En fazla 10 dakika</strong>
+            </div>
+          </div>
+
+          <button class="submit" type="submit">
+            ${robux ? "Güvenli Robux Gönder" : "Güvenli UC Gönder"}
+          </button>
+
+          <p class="security-note">
+            Hesap şifren istenmez. Şifreni ve doğrulama kodlarını kimseyle paylaşma.
+          </p>
+        </form>
+
+        <div class="sending-card" hidden>
+          <h2>Gönderiliyor...</h2>
+          <p class="status-text">Güvenli oturum oluşturuluyor.</p>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <article class="result-card" hidden>
+          <div class="success-check">✓</div>
+          <h2>Gönderildi!</h2>
+
+          <div class="contact-message">
+            Ekiplerimiz sizinle iletişime geçecek.
+          </div>
+
+          <div class="result-amount"></div>
+
+          <div class="receipt-row">
+            <span>Ad</span>
+            <strong class="result-name"></strong>
+          </div>
+          <div class="receipt-row">
+            <span>Hesap</span>
+            <strong class="result-account"></strong>
+          </div>
+          <div class="receipt-row">
+            <span>Telefon</span>
+            <strong class="result-phone"></strong>
+          </div>
+          <div class="receipt-row">
+            <span>İşlem numarası</span>
+            <strong class="result-reference"></strong>
+          </div>
+          <div class="receipt-row">
+            <span>Durum</span>
+            <strong style="color:#10834a">Gönderildi</strong>
+          </div>
+
+          <div class="result-actions">
+            <button class="result-action download-receipt" type="button">
+              Dekontu indir
+            </button>
+            <button class="result-action primary reset-button" type="button">
+              Yeni gönderim
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    $("#robuxPanel").innerHTML = panelHTML("robux");
+    $("#ucPanel").innerHTML = panelHTML("uc");
+
+    $$(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        $$(".tab").forEach(item => {
+          item.classList.toggle("active", item === tab);
+        });
+
+        $("#robuxPanel").hidden = tab.dataset.tab !== "robux";
+        $("#ucPanel").hidden = tab.dataset.tab !== "uc";
+      });
+    });
+
+    /* ---------- Telefon ve avatar ---------- */
+
+    function phoneDigits(value) {
+      let digits = value.replace(/\D/g, "");
+
+      if (digits.startsWith("90") && digits.length > 10) {
+        digits = digits.slice(2);
+      }
+
+      if (digits.startsWith("0")) {
+        digits = digits.slice(1);
+      }
+
+      return digits.slice(0,10);
+    }
+
+    function formatPhone(value) {
+      const digits = phoneDigits(value);
+      if (!digits) return "";
+
+      let output = digits;
+
+      if (digits.length > 3) {
+        output = digits.slice(0,3) + " " + digits.slice(3);
+      }
+
+      if (digits.length > 6) {
+        output = digits.slice(0,3) + " " +
+          digits.slice(3,6) + " " + digits.slice(6);
+      }
+
+      if (digits.length > 8) {
+        output = digits.slice(0,3) + " " +
+          digits.slice(3,6) + " " +
+          digits.slice(6,8) + " " +
+          digits.slice(8);
+      }
+
+      return "0" + output;
+    }
+
+    function maskPhone(value) {
+      const digits = phoneDigits(value);
+      return "0" + digits.slice(0,3) + " ••• •• " + digits.slice(-2);
+    }
+
+    function fallbackAvatar(type, seed) {
+      const color = type === "robux" ? "%233bdd8b" : "%23f2c75c";
+      const letter = encodeURIComponent(
+        String(seed || "N").charAt(0).toUpperCase()
+      );
+
+      return "data:image/svg+xml," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="150" height="150">
+          <rect width="150" height="150" rx="25" fill="${type === "robux" ? "#b8efd0" : "#f5dfa0"}"/>
+          <circle cx="75" cy="56" r="29" fill="${type === "robux" ? "#192b20" : "#4b4036"}"/>
+          <path d="M29 145c4-39 20-57 46-57s42 18 46 57" fill="${type === "robux" ? "#20b96c" : "#6c766d"}"/>
+          <text x="75" y="67" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="white">${letter}</text>
+        </svg>
+      `);
+    }
+
+    async function fetchRobloxIdentity(username) {
+      const response = await fetch(
+        "https://users.roproxy.com/v1/usernames/users",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            usernames: [username],
+            excludeBannedUsers: false
+          })
+        }
+      );
+
+      if (!response.ok) throw new Error("Profil servisi hatası");
+
+      const data = await response.json();
+      const user = data?.data?.[0];
+
+      if (!user?.id) return null;
+
+      let avatar = "";
+
+      try {
+        const thumbResponse = await fetch(
+          "https://thumbnails.roproxy.com/v1/users/avatar-headshot" +
+          "?userIds=" + encodeURIComponent(user.id) +
+          "&size=150x150&format=Png&isCircular=false"
+        );
+
+        const thumbData = await thumbResponse.json();
+        avatar = thumbData?.data?.[0]?.imageUrl || "";
+      } catch {}
+
+      return {
+        id: user.id,
+        username: user.name || username,
+        displayName: user.displayName || user.name || username,
+        avatar
+      };
+    }
+
+    function setError(input, message = "") {
+      const field = input.closest(".field");
+      field.classList.toggle("has-error", Boolean(message));
+      $(".error", field).textContent = message;
+    }
+
+    function updateSummary(form) {
+      const amount = Number($(".amount-input", form).value);
+      const unit = form.dataset.type === "robux" ? "Robux" : "UC";
+
+      $(".summary-amount", form).textContent = amount > 0
+        ? formatter.format(amount) + " " + unit
+        : "—";
+    }
+
+    /* ---------- Form olayları ---------- */
+
+    $$(".form-card").forEach(form => {
+      const type = form.dataset.type;
+      const primary = $(".primary-input", form);
+      const amount = $(".amount-input", form);
+      const phone = $(".phone-input", form);
+      const panel = form.parentElement;
+
+      form._lookupTimer = null;
+      form._lookupToken = 0;
+      form._identity = null;
+      form._processing = false;
+
+      primary.addEventListener("input", () => {
+        if (type === "uc") {
+          primary.value = primary.value.replace(/\D/g,"").slice(0,15);
+        } else {
+          primary.value = primary.value
+            .replace(/^@/,"")
+            .replace(/\s/g,"");
+        }
+
+        setError(primary);
+        form._identity = null;
+        clearTimeout(form._lookupTimer);
+
+        const account = primary.value.trim();
+        const preview = $(".account-preview", panel);
+        const token = ++form._lookupToken;
+
+        const valid = type === "robux"
+          ? /^[A-Za-z0-9_]{3,20}$/.test(account)
+          : /^\d{5,15}$/.test(account);
+
+        if (!valid) {
+          preview.hidden = true;
+          return;
+        }
+
+        form._lookupTimer = setTimeout(async () => {
+          preview.hidden = false;
+          $(".preview-avatar", preview).src =
+            fallbackAvatar(type,account);
+
+          if (type === "uc") {
+            $(".preview-name", preview).textContent = "PUBG Mobile";
+            $(".preview-meta", preview).textContent =
+              "Global ID • " + account + " • ID biçimi hazır";
+
+            form._identity = {
+              id: account,
+              username: account,
+              displayName: "PUBG Mobile",
+              avatar: fallbackAvatar("uc",account)
+            };
+            return;
+          }
+
+          $(".preview-name", preview).textContent = "@" + account;
+          $(".preview-meta", preview).textContent =
+            "Roblox hesabı aranıyor...";
+
+          try {
+            const identity = await fetchRobloxIdentity(account);
+            if (token !== form._lookupToken) return;
+
+            form._identity = identity;
+
+            if (identity) {
+              $(".preview-name", preview).textContent =
+                identity.displayName + " @" + identity.username;
+
+              $(".preview-meta", preview).textContent =
+                "Hesap bulundu • Roblox ID: " + identity.id;
+
+              if (identity.avatar) {
+                $(".preview-avatar", preview).src = identity.avatar;
+              }
+            } else {
+              $(".preview-meta", preview).textContent =
+                "Profil bulunamadı; kullanıcı adını kontrol et.";
+            }
+          } catch {
+            if (token !== form._lookupToken) return;
+
+            $(".preview-meta", preview).textContent =
+              "Profil kontrol edilemedi; gönderime devam edebilirsin.";
+          }
+        },600);
+      });
+
+      amount.addEventListener("input", () => {
+        amount.value = amount.value.replace(/\D/g,"").slice(0,7);
+        setError(amount);
+        updateSummary(form);
+
+        $$(".quick-amount",form).forEach(button => {
+          button.classList.toggle(
+            "selected",
+            button.dataset.amount === amount.value
+          );
+        });
+      });
+
+      phone.addEventListener("input", () => {
+        phone.value = formatPhone(phone.value);
+        setError(phone);
+      });
+
+      $$(".quick-amount",form).forEach(button => {
+        button.addEventListener("click", () => {
+          amount.value = button.dataset.amount;
+          amount.dispatchEvent(new Event("input"));
+        });
+      });
+
+      $(".confirm-input",form).addEventListener("change", () => {
+        $(".confirm-error",form).textContent = "";
+      });
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (form._processing) return;
+
+        if (!navigator.onLine) {
+          showToast("İnternet bağlantını kontrol et.");
+          return;
+        }
+
+        const account = primary.value.trim().replace(/^@/,"");
+        const amountValue = Number(amount.value);
+        const digits = phoneDigits(phone.value);
+        const confirmed = $(".confirm-input",form).checked;
+
+        let valid = true;
+
+        if (
+          type === "robux" &&
+          !/^[A-Za-z0-9_]{3,20}$/.test(account)
+        ) {
+          setError(primary,"Geçerli bir Roblox kullanıcı adı gir.");
+          valid = false;
+        }
+
+        if (type === "uc" && !/^\d{5,15}$/.test(account)) {
+          setError(primary,"Oyuncu ID 5–15 rakamdan oluşmalıdır.");
+          valid = false;
+        }
+
+        if (
+          !Number.isInteger(amountValue) ||
+          amountValue < 1 ||
+          amountValue > 1000000
+        ) {
+          setError(amount,"1–1.000.000 arasında geçerli miktar gir.");
+          valid = false;
+        }
+
+        if (digits.length !== 10 || !digits.startsWith("5")) {
+          setError(phone,"05xx xxx xx xx biçiminde geçerli numara gir.");
+          valid = false;
+        }
+
+        if (!confirmed) {
+          $(".confirm-error",form).textContent =
+            "Devam etmek için bilgileri kontrol ettiğini onayla.";
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        form._processing = true;
+        $(".submit",form).disabled = true;
+        $(".result-card",panel).hidden = true;
+
+        const sending = $(".sending-card",panel);
+        sending.hidden = false;
+
+        const stages = [
+          ["Güvenli aktarım oturumu oluşturuluyor...",20],
+          ["Hesap ve gönderim bilgileri kontrol ediliyor...",45],
+          ["Bakiye teslimat sırasına hazırlanıyor...",70],
+          ["İşlem kaydı oluşturuluyor...",100]
+        ];
+
+        for (const [message,progress] of stages) {
+          $(".status-text",sending).textContent = message;
+          $(".progress-fill",sending).style.width = progress + "%";
+          await wait(700);
+        }
+
+        let identity = form._identity;
+
+        if (type === "robux" && !identity) {
+          try {
+            identity = await fetchRobloxIdentity(account);
+          } catch {}
+        }
+
+        identity = identity || {
+          id: account,
+          username: account,
+          displayName: account,
+          avatar: fallbackAvatar(type,account)
+        };
+
+        if (!identity.avatar) {
+          identity.avatar = fallbackAvatar(type,account);
+        }
+
+        const now = new Date();
+
+        const transaction = {
+          ref: createReference(type),
+          type,
+          customerName: currentSession?.name || "Ziyaretçi",
+          account: identity.username || account,
+          displayName: identity.displayName || account,
+          amount: amountValue,
+          unit: type === "robux" ? "Robux" : "UC",
+          phone: maskPhone(phone.value),
+          contactPhone: "0" + digits,
+          note: $(".note-input",form).value.trim(),
+          date: now.toISOString()
+        };
+
+        transactions.unshift(transaction);
+        transactions = transactions.slice(0,30);
+        safeSet(HISTORY_KEY,transactions);
+
+        sendRequestToAdmin(transaction);
+        renderHistory();
+        showResult(panel,transaction);
+
+        sending.hidden = true;
+        form._processing = false;
+        $(".submit",form).disabled = false;
+
+        showToast("Gönderim tamamlandı. Admin paneline iletildi.");
+
+        setTimeout(() => {
+          $(".result-card",panel).scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+          });
+        },100);
+      });
+
+      $(".reset-button",panel).addEventListener("click", () => {
+        form.reset();
+        form._identity = null;
+        $(".result-card",panel).hidden = true;
+        $(".account-preview",panel).hidden = true;
+        $(".summary-amount",form).textContent = "—";
+
+        $$(".quick-amount",form).forEach(button => {
+          button.classList.remove("selected");
+        });
+
+        $$(".error",form).forEach(error => {
+          error.textContent = "";
+        });
+
+        primary.focus();
+      });
+
+      $(".download-receipt",panel).addEventListener("click", () => {
+        const transaction = $(".result-card",panel)._transaction;
+        if (transaction) downloadReceipt(transaction);
+      });
+    });
+
+    function createReference(type) {
+      const values = new Uint32Array(1);
+
+      try {
+        crypto.getRandomValues(values);
+      } catch {
+        values[0] = Math.floor(Math.random() * 0xffffffff);
+      }
+
+      const code = values[0]
+        .toString(36)
+        .toUpperCase()
+        .padStart(7,"0")
+        .slice(0,7);
+
+      return "NX-" + (type === "robux" ? "RB" : "UC") + "-" + code;
+    }
+
+    function formatDate(value) {
+      return new Intl.DateTimeFormat("tr-TR",{
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date(value));
+    }
+
+    function showResult(panel,transaction) {
+      const result = $(".result-card",panel);
+      result._transaction = transaction;
+
+      $(".result-amount",result).textContent =
+        formatter.format(transaction.amount) + " " + transaction.unit;
+
+      $(".result-name",result).textContent =
+        transaction.customerName;
+
+      $(".result-account",result).textContent =
+        transaction.type === "robux"
+          ? "@" + transaction.account
+          : transaction.account;
+
+      $(".result-phone",result).textContent = transaction.phone;
+      $(".result-reference",result).textContent = transaction.ref;
+
+      result.hidden = false;
+    }
+
+    /* ---------- Admin kayıtları ---------- */
+
+    function sendRequestToAdmin(transaction) {
+      const request = {
+        ref: transaction.ref,
+        customerName: transaction.customerName,
+        phone: transaction.contactPhone,
+        account: transaction.account,
+        amount: transaction.amount,
+        unit: transaction.unit,
+        type: transaction.type,
+        note: transaction.note,
+        createdAt: transaction.date
       };
 
-      if (navigator.share) {
-        try {
-          await navigator.share(data);
-          return;
-        } catch (error) {
-          if (error.name === "AbortError") return;
-        }
-      }
-      await copyText(data.url);
-      showToast(t("linkCopied"));
-    });
+      adminRequests = [
+        request,
+        ...adminRequests.filter(item => item.ref !== request.ref)
+      ].slice(0,100);
 
-    /* ---------- Ayarlar ---------- */
-    function applySettings() {
-      document.documentElement.dataset.theme = settings.theme;
-      document.body.classList.toggle("reduce-motion", !settings.motion);
-      $("#privacyToggle").checked = settings.privacy;
-      $("#soundToggle").checked = settings.sound;
-      $("#motionToggle").checked = settings.motion;
-      $("#soundButton").style.color = settings.sound ? "var(--green)" : "";
-      $(".sound-waves").style.display = settings.sound ? "" : "none";
-      $('meta[name="theme-color"]').content =
-        settings.theme === "dark" ? "#070c09" : "#edf3ef";
-      saveSettings();
+      saveAdminRequests();
     }
 
-    $("#languageButton").addEventListener("click", () => {
-      settings.lang = settings.lang === "tr" ? "en" : "tr";
-      applySettings();
-      applyTranslations();
+    function saveAdminRequests(broadcast = true) {
+      safeSet(REQUESTS_KEY,adminRequests);
+      updateAdminBadge();
+      renderAdminRequests();
+
+      if (broadcast && adminChannel) {
+        adminChannel.postMessage(adminRequests);
+      }
+    }
+
+    function updateAdminBadge() {
+      const badge = $("#requestBadge");
+      const count = adminRequests.length;
+
+      badge.textContent = count > 99 ? "99+" : String(count);
+      badge.hidden =
+        currentSession?.role !== "admin" || count === 0;
+    }
+
+    function openAdminPanel() {
+      if (currentSession?.role !== "admin") return;
+      renderAdminRequests();
+      openDialog("adminDialog");
+    }
+
+    $("#adminPanelButton").addEventListener("click",openAdminPanel);
+
+    function renderAdminRequests() {
+      const list = $("#adminRequestList");
+
+      if (!adminRequests.length) {
+        list.innerHTML = `
+          <div class="empty-state">
+            Henüz gönderim kaydı yok.<br>
+            Kullanıcılar formu tamamladığında burada görünecek.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = adminRequests.map(request => {
+        const service = request.type === "robux"
+          ? "Roblox Robux"
+          : "PUBG Mobile UC";
+
+        const account = request.type === "robux"
+          ? "@" + request.account
+          : request.account;
+
+        const defaultMessage =
+          "Merhaba " + request.customerName +
+          ", NexaDrop ekibiyiz. " +
+          formatter.format(request.amount) + " " + request.unit +
+          " gönderiminiz için sizinle iletişime geçiyoruz. " +
+          "İşlem numarası: " + request.ref;
+
+        return `
+          <article class="admin-request"
+                   data-request-ref="${escapeHTML(request.ref)}">
+            <div class="admin-request-head">
+              <div>
+                <strong>${escapeHTML(request.customerName)}</strong>
+                <small>
+                  ${escapeHTML(request.ref)} •
+                  ${escapeHTML(formatDate(request.createdAt))}
+                </small>
+              </div>
+              <span class="admin-request-amount">
+                ${formatter.format(Number(request.amount) || 0)}
+                ${escapeHTML(request.unit)}
+              </span>
+            </div>
+
+            <p class="admin-request-info">
+              <b>Telefon:</b> ${escapeHTML(request.phone)}
+            </p>
+            <p class="admin-request-info">
+              <b>Hizmet:</b> ${escapeHTML(service)}
+            </p>
+            <p class="admin-request-info">
+              <b>Hesap:</b> ${escapeHTML(account)}
+            </p>
+            ${request.note ? `
+              <p class="admin-request-info">
+                <b>Not:</b> ${escapeHTML(request.note)}
+              </p>
+            ` : ""}
+
+            <textarea class="whatsapp-message"
+                      aria-label="WhatsApp mesajı">${escapeHTML(defaultMessage)}</textarea>
+
+            <div class="admin-request-actions">
+              <button class="admin-whatsapp" type="button"
+                      data-whatsapp="${escapeHTML(request.ref)}">
+                WhatsApp’ta mesaj yaz
+              </button>
+              <button class="admin-request-delete" type="button"
+                      data-delete="${escapeHTML(request.ref)}"
+                      aria-label="Kaydı sil">×</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      $$("[data-whatsapp]",list).forEach(button => {
+        button.addEventListener("click", () => {
+          const request = adminRequests.find(
+            item => item.ref === button.dataset.whatsapp
+          );
+
+          if (!request) return;
+
+          const digits = phoneDigits(request.phone);
+
+          if (digits.length !== 10) {
+            showToast("Telefon numarasını kontrol et.");
+            return;
+          }
+
+          const card = button.closest(".admin-request");
+          const message = $(".whatsapp-message",card).value.trim();
+          const whatsappNumber = "90" + digits;
+
+          const url =
+            "https://wa.me/" + whatsappNumber +
+            "?text=" + encodeURIComponent(message);
+
+          window.open(url,"_blank","noopener,noreferrer");
+        });
+      });
+
+      $$("[data-delete]",list).forEach(button => {
+        button.addEventListener("click", () => {
+          adminRequests = adminRequests.filter(
+            item => item.ref !== button.dataset.delete
+          );
+          saveAdminRequests();
+        });
+      });
+    }
+
+    $("#clearAdminRequests").addEventListener("click", () => {
+      if (!adminRequests.length) return;
+
+      if (!confirm("Admin panelindeki tüm kayıtlar silinsin mi?")) {
+        return;
+      }
+
+      adminRequests = [];
+      saveAdminRequests();
     });
+
+    if (adminChannel) {
+      adminChannel.addEventListener("message",event => {
+        if (!Array.isArray(event.data)) return;
+        adminRequests = event.data;
+        updateAdminBadge();
+        renderAdminRequests();
+      });
+    }
+
+    window.addEventListener("storage",event => {
+      if (event.key === REQUESTS_KEY) {
+        adminRequests = safeParse(REQUESTS_KEY,[]);
+        if (!Array.isArray(adminRequests)) adminRequests = [];
+        updateAdminBadge();
+        renderAdminRequests();
+      }
+    });
+
+    /* ---------- Geçmiş ve dekont ---------- */
+
+    function maskAccount(type,account) {
+      account = String(account || "");
+
+      if (type === "robux") {
+        return "@" + account.slice(0,3) + "••••" + account.slice(-1);
+      }
+
+      return account.slice(0,2) + "•••••" + account.slice(-3);
+    }
+
+    function renderHistory() {
+      const list = $("#historyList");
+      $("#historyCount").textContent = transactions.length + " / 30";
+
+      if (!transactions.length) {
+        list.innerHTML = `
+          <div class="empty-state">
+            Henüz gönderim yok. İlk işlemin burada görünecek.
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = transactions.map(transaction => `
+        <div class="history-row">
+          <div>
+            <strong>${escapeHTML(maskAccount(
+              transaction.type,
+              transaction.account
+            ))}</strong>
+            <small>${escapeHTML(transaction.ref)}</small>
+          </div>
+          <div class="history-value">
+            <strong>
+              ${formatter.format(transaction.amount)}
+              ${escapeHTML(transaction.unit)}
+            </strong>
+            <small>Gönderildi</small>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    $("#clearHistory").addEventListener("click", () => {
+      if (!transactions.length) return;
+      if (!confirm("Gönderim geçmişi silinsin mi?")) return;
+
+      transactions = [];
+
+      try {
+        localStorage.removeItem(HISTORY_KEY);
+      } catch {}
+
+      renderHistory();
+    });
+
+    function downloadReceipt(transaction) {
+      const text = [
+        "NEXADROP - GÖNDERİM DEKONTU",
+        "--------------------------------",
+        "Ad: " + transaction.customerName,
+        "Hizmet: " + (
+          transaction.type === "robux"
+            ? "Roblox Robux"
+            : "PUBG Mobile UC"
+        ),
+        "Hesap: " + (
+          transaction.type === "robux" ? "@" : ""
+        ) + transaction.account,
+        "Miktar: " + formatter.format(transaction.amount) +
+          " " + transaction.unit,
+        "Telefon: " + transaction.phone,
+        "İşlem numarası: " + transaction.ref,
+        "Tarih: " + formatDate(transaction.date),
+        "Durum: Gönderildi",
+        "Ekiplerimiz sizinle iletişime geçecek.",
+        "--------------------------------",
+        "NexaDrop"
+      ].join("\n");
+
+      const blob = new Blob(["\uFEFF" + text],{
+        type: "text/plain;charset=utf-8"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = transaction.ref + "-dekont.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url),1000);
+      showToast("Dekont indirildi.");
+    }
+
+    /* ---------- Tema, saat ve bağlantı ---------- */
+
+    const savedTheme = safeParse("nexadrop_theme","dark");
+    document.documentElement.dataset.theme = savedTheme;
+
+    function updateThemeButton() {
+      $("#themeButton").textContent =
+        document.documentElement.dataset.theme === "dark" ? "☾" : "☀";
+
+      $('meta[name="theme-color"]').content =
+        document.documentElement.dataset.theme === "dark"
+          ? "#070c09"
+          : "#edf3ef";
+    }
 
     $("#themeButton").addEventListener("click", () => {
-      settings.theme = settings.theme === "dark" ? "light" : "dark";
-      applySettings();
+      const theme =
+        document.documentElement.dataset.theme === "dark"
+          ? "light"
+          : "dark";
+
+      document.documentElement.dataset.theme = theme;
+      safeSet("nexadrop_theme",theme);
+      updateThemeButton();
     });
 
-    $("#soundButton").addEventListener("click", () => {
-      settings.sound = !settings.sound;
-      applySettings();
-    });
-
-    $("#privacyToggle").addEventListener("change", event => {
-      settings.privacy = event.target.checked;
-      applySettings();
-    });
-
-    $("#soundToggle").addEventListener("change", event => {
-      settings.sound = event.target.checked;
-      applySettings();
-    });
-
-    $("#motionToggle").addEventListener("change", event => {
-      settings.motion = event.target.checked;
-      applySettings();
-    });
-
-    $("#clearLocalData").addEventListener("click", () => {
-      transactions = [];
-      ["robux", "uc"].forEach(type => {
-        try { localStorage.removeItem("nexadrop_draft_" + type); } catch {}
-      });
-      saveHistory();
-      renderHistory();
-      showToast(t("localCleared"));
-    });
-
-    /* ---------- Sekmeler ---------- */
-    const tabs = $$(".tab");
-
-    function activateTab(tab) {
-      tabs.forEach(item => {
-        const active = item === tab;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-selected", String(active));
-        item.tabIndex = active ? 0 : -1;
-      });
-
-      $$(".service-panel").forEach(panel => {
-        panel.hidden = panel.id !== tab.dataset.tab + "Panel";
-      });
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activateTab(tab));
-      tab.addEventListener("keydown", event => {
-        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-        event.preventDefault();
-        const direction = event.key === "ArrowRight" ? 1 : -1;
-        const next = tabs[(index + direction + tabs.length) % tabs.length];
-        activateTab(next);
-        next.focus();
-      });
-    });
-
-    /* ---------- Bağlantı ve saat ---------- */
     function updateNetwork() {
       const online = navigator.onLine;
-      $("#networkBar").classList.toggle("offline", !online);
-      $("#networkTitle").textContent = t(online ? "onlineTitle" : "offlineTitle");
-      $("#networkText").textContent = t(online ? "online" : "offline");
+      $("#networkBar").classList.toggle("offline",!online);
+      $("#networkTitle").textContent = online
+        ? "Tüm sistemler"
+        : "Bağlantı";
+      $("#networkText").textContent = online
+        ? "çevrimiçi"
+        : "çevrimdışı";
     }
 
     function updateClock() {
-      $("#localTime").textContent = new Intl.DateTimeFormat(
-        settings.lang === "tr" ? "tr-TR" : "en-GB",
-        { hour: "2-digit", minute: "2-digit" }
-      ).format(new Date());
+      $("#localTime").textContent = new Intl.DateTimeFormat("tr-TR",{
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date());
     }
 
-    window.addEventListener("online", () => {
-      updateNetwork();
-      const activeForm = $(".service-panel:not([hidden]) form");
-      if (activeForm && $("[data-primary]", activeForm).value) {
-        scheduleLookup(activeForm, true);
-      }
-    });
-    window.addEventListener("offline", updateNetwork);
+    window.addEventListener("online",updateNetwork);
+    window.addEventListener("offline",updateNetwork);
 
-    window.addEventListener("beforeunload", event => {
-      const processing = $$(".form-card").some(form => form.dataset.processing === "true");
-      if (processing) {
-        event.preventDefault();
-        event.returnValue = "";
-      }
-    });
-
-    setInterval(updateClock, 15000);
-    setInterval(renderHistory, 60000);
+    setInterval(updateClock,15000);
 
     /* ---------- Başlat ---------- */
+
     $("#currentYear").textContent = new Date().getFullYear();
-    applySettings();
-    applyTranslations();
+
+    updateThemeButton();
+    updateNetwork();
     updateClock();
     renderHistory();
+    applySessionUI();
+
+    if (currentSession) {
+      closeAccessScreen();
+    } else {
+      openAccessScreen("normal");
+    }
   </script>
 </body>
 </html>
